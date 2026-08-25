@@ -1,0 +1,2293 @@
+{
+  "version": 2,
+  "locations": {
+    "APP Employees Co operative Housing Society": {
+      "id": "12845",
+      "rank": 0
+    },
+    "Abid Town": {
+      "id": "10009",
+      "rank": 0
+    },
+    "Ablagh e Aama Society": {
+      "id": "14459",
+      "rank": 0
+    },
+    "Abul Hassan Isphani Road": {
+      "id": "9522",
+      "rank": 0
+    },
+    "Airport": {
+      "id": "187",
+      "rank": 0
+    },
+    "Airport Road": {
+      "id": "16274",
+      "rank": 0
+    },
+    "Al Amin Society": {
+      "id": "7140",
+      "rank": 1
+    },
+    "Al Hamra Society": {
+      "id": "1194",
+      "rank": 1
+    },
+    "Al Hilal Society": {
+      "id": "11941",
+      "rank": 0
+    },
+    "Al Manzar Town": {
+      "id": "10260",
+      "rank": 0
+    },
+    "Amil Colony": {
+      "id": "11638",
+      "rank": 0
+    },
+    "Amir Khusro": {
+      "id": "526",
+      "rank": 0
+    },
+    "Azeemabad": {
+      "id": "11284",
+      "rank": 0
+    },
+    "Bahria Town Karachi": {
+      "id": "8298",
+      "rank": 0
+    },
+    "Bahria Town Karachi Bahria Apartments": {
+      "id": "9030",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Farm House": {
+      "id": "10368",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Golf City": {
+      "id": "8942",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Heights": {
+      "id": "11761",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Hills": {
+      "id": "13173",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Liberty Commercial": {
+      "id": "15422",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Paradise": {
+      "id": "11458",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Sports City": {
+      "id": "10061",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Jinnah Avenue": {
+      "id": "13847",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 1": {
+      "id": "10007",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 10 A": {
+      "id": "18125",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 10 B": {
+      "id": "18126",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 11": {
+      "id": "10019",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 12": {
+      "id": "10022",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 15": {
+      "id": "10025",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 16": {
+      "id": "10027",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 17": {
+      "id": "10028",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 18": {
+      "id": "10029",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 19": {
+      "id": "10030",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 2": {
+      "id": "10010",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 20": {
+      "id": "10032",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 27": {
+      "id": "10040",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 3": {
+      "id": "10012",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 30": {
+      "id": "10044",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 31": {
+      "id": "10045",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 4": {
+      "id": "10013",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 6": {
+      "id": "10014",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 7": {
+      "id": "10015",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 8": {
+      "id": "10016",
+      "rank": 1
+    },
+    "Bahria Town Karachi Bahria Town Precinct 9": {
+      "id": "10017",
+      "rank": 1
+    },
+    "Bahria Town Karachi Dolce Mall Signature Residency": {
+      "id": "20413",
+      "rank": 1
+    },
+    "Bahria Town Karachi GA Tower": {
+      "id": "17185",
+      "rank": 1
+    },
+    "Baldia Town": {
+      "id": "1063",
+      "rank": 0
+    },
+    "Bath Island": {
+      "id": "198",
+      "rank": 0
+    },
+    "Bath Island Sawera Grand": {
+      "id": "16192",
+      "rank": 1
+    },
+    "Bin Qasim Town": {
+      "id": "677",
+      "rank": 0
+    },
+    "Bin Qasim Town Gulshan e Hadeed": {
+      "id": "679",
+      "rank": 1
+    },
+    "Bin Qasim Town Mateen Complex": {
+      "id": "20415",
+      "rank": 1
+    },
+    "Bin Qasim Town Model Colony": {
+      "id": "6601",
+      "rank": 1
+    },
+    "Bin Qasim Town PN Welfare Housing Scheme": {
+      "id": "22087",
+      "rank": 1
+    },
+    "Bin Qasim Town Port Qasim": {
+      "id": "494",
+      "rank": 1
+    },
+    "Bin Qasim Town Quaidabad": {
+      "id": "6595",
+      "rank": 1
+    },
+    "Bin Qasim Town Shah Latif Town": {
+      "id": "686",
+      "rank": 1
+    },
+    "Cantt": {
+      "id": "525",
+      "rank": 0
+    },
+    "Cantt Faisal Cantonment": {
+      "id": "6643",
+      "rank": 1
+    },
+    "Cantt Karachi Cantonment": {
+      "id": "6637",
+      "rank": 1
+    },
+    "Cantt Malir Cantonment": {
+      "id": "6654",
+      "rank": 1
+    },
+    "Chapal Courtyard": {
+      "id": "9714",
+      "rank": 0
+    },
+    "Chapal Skymark": {
+      "id": "9682",
+      "rank": 0
+    },
+    "Chapal Uptown": {
+      "id": "9720",
+      "rank": 0
+    },
+    "Civil Lines": {
+      "id": "493",
+      "rank": 0
+    },
+    "Civil Lines HSJ Icon": {
+      "id": "15472",
+      "rank": 1
+    },
+    "Clifton": {
+      "id": "5",
+      "rank": 0
+    },
+    "Clifton Block 1": {
+      "id": "1663",
+      "rank": 1
+    },
+    "Clifton Block 2": {
+      "id": "1664",
+      "rank": 1
+    },
+    "Clifton Block 3": {
+      "id": "1665",
+      "rank": 1
+    },
+    "Clifton Block 4": {
+      "id": "1666",
+      "rank": 1
+    },
+    "Clifton Block 5": {
+      "id": "1667",
+      "rank": 1
+    },
+    "Clifton Block 6": {
+      "id": "1668",
+      "rank": 1
+    },
+    "Clifton Block 7": {
+      "id": "1669",
+      "rank": 1
+    },
+    "Clifton Block 8": {
+      "id": "1670",
+      "rank": 1
+    },
+    "Clifton Block 9": {
+      "id": "1671",
+      "rank": 1
+    },
+    "Clifton Khayaban e Iqbal": {
+      "id": "21806",
+      "rank": 1
+    },
+    "Commissioner Society": {
+      "id": "14099",
+      "rank": 0
+    },
+    "Cosmopolitan Society": {
+      "id": "11599",
+      "rank": 0
+    },
+    "Cotton Export Cooperative Housing Society": {
+      "id": "9069",
+      "rank": 0
+    },
+    "DHA City Karachi": {
+      "id": "1429",
+      "rank": 0
+    },
+    "DHA City Karachi ARY Laguna": {
+      "id": "17988",
+      "rank": 1
+    },
+    "DHA City Karachi DHA City CBD Commercial": {
+      "id": "8481",
+      "rank": 1
+    },
+    "DHA City Karachi DHA City Sector 1": {
+      "id": "8447",
+      "rank": 1
+    },
+    "DHA City Karachi DHA City Sector 14": {
+      "id": "8460",
+      "rank": 1
+    },
+    "DHA City Karachi DHA City Sector 3": {
+      "id": "8449",
+      "rank": 1
+    },
+    "DHA City Karachi DHA City Sector 5": {
+      "id": "8450",
+      "rank": 1
+    },
+    "DHA City Karachi DHA City Sector 9": {
+      "id": "8453",
+      "rank": 1
+    },
+    "DHA City Karachi DHA Oasis": {
+      "id": "11285",
+      "rank": 1
+    },
+    "DHA City Karachi Jakvani Gateway Prime": {
+      "id": "22652",
+      "rank": 1
+    },
+    "DHA Defence": {
+      "id": "213",
+      "rank": 0
+    },
+    "DHA Defence DHA Phase 1": {
+      "id": "1478",
+      "rank": 1
+    },
+    "DHA Defence DHA Phase 2 Extension": {
+      "id": "1672",
+      "rank": 1
+    },
+    "DHA Defence DHA Phase 7 Extension": {
+      "id": "1674",
+      "rank": 1
+    },
+    "DHA Phase 2": {
+      "id": "1479",
+      "rank": 1
+    },
+    "DHA Phase 4": {
+      "id": "1481",
+      "rank": 1
+    },
+    "DHA Phase 5": {
+      "id": "1482",
+      "rank": 1
+    },
+    "DHA Phase 6": {
+      "id": "1483",
+      "rank": 1
+    },
+    "DHA Phase 7": {
+      "id": "1484",
+      "rank": 1
+    },
+    "DHA Phase 8": {
+      "id": "1485",
+      "rank": 1
+    },
+    "Dalmia Cement Factory Road": {
+      "id": "10273",
+      "rank": 0
+    },
+    "Darul Aman Society": {
+      "id": "13726",
+      "rank": 0
+    },
+    "Defence View Society": {
+      "id": "8274",
+      "rank": 0
+    },
+    "Defence View Society Defence View Phase 1": {
+      "id": "8275",
+      "rank": 1
+    },
+    "Defence View Society Defence View Phase 2": {
+      "id": "8276",
+      "rank": 1
+    },
+    "Defence View Society Defence View Phase 3": {
+      "id": "8277",
+      "rank": 1
+    },
+    "Dr Daud Pota Road": {
+      "id": "9882",
+      "rank": 0
+    },
+    "Falaknaz Dynasty": {
+      "id": "10152",
+      "rank": 0
+    },
+    "Falaknaz Harmony": {
+      "id": "21461",
+      "rank": 0
+    },
+    "Falcon Complex Faisal": {
+      "id": "11088",
+      "rank": 0
+    },
+    "Federal B Area": {
+      "id": "12",
+      "rank": 0
+    },
+    "Federal B Area Block 10": {
+      "id": "6694",
+      "rank": 1
+    },
+    "Federal B Area Block 11": {
+      "id": "6695",
+      "rank": 1
+    },
+    "Federal B Area Block 12": {
+      "id": "6696",
+      "rank": 1
+    },
+    "Federal B Area Block 13": {
+      "id": "6697",
+      "rank": 1
+    },
+    "Federal B Area Block 14": {
+      "id": "6698",
+      "rank": 1
+    },
+    "Federal B Area Block 15": {
+      "id": "6699",
+      "rank": 1
+    },
+    "Federal B Area Block 16": {
+      "id": "6700",
+      "rank": 1
+    },
+    "Federal B Area Block 17": {
+      "id": "6701",
+      "rank": 1
+    },
+    "Federal B Area Block 18": {
+      "id": "6702",
+      "rank": 1
+    },
+    "Federal B Area Block 19": {
+      "id": "6703",
+      "rank": 1
+    },
+    "Federal B Area Block 20": {
+      "id": "6704",
+      "rank": 1
+    },
+    "Federal B Area Block 21": {
+      "id": "6705",
+      "rank": 1
+    },
+    "Federal B Area Block 3": {
+      "id": "6687",
+      "rank": 1
+    },
+    "Federal B Area Block 4": {
+      "id": "6688",
+      "rank": 1
+    },
+    "Federal B Area Block 5": {
+      "id": "6689",
+      "rank": 1
+    },
+    "Federal B Area Block 6": {
+      "id": "6690",
+      "rank": 1
+    },
+    "Federal B Area Block 7": {
+      "id": "6691",
+      "rank": 1
+    },
+    "Federal B Area Block 8": {
+      "id": "6692",
+      "rank": 1
+    },
+    "Federal B Area Block 9": {
+      "id": "6693",
+      "rank": 1
+    },
+    "Frere Town": {
+      "id": "224",
+      "rank": 0
+    },
+    "Gadap Road": {
+      "id": "12395",
+      "rank": 0
+    },
+    "Gadap Town": {
+      "id": "570",
+      "rank": 0
+    },
+    "Gadap Town Ahsanabad": {
+      "id": "1019",
+      "rank": 1
+    },
+    "Gadap Town Al Jadeed Residency": {
+      "id": "11358",
+      "rank": 1
+    },
+    "Gadap Town Al Jannat City": {
+      "id": "17388",
+      "rank": 1
+    },
+    "Gadap Town Alize Garden": {
+      "id": "21320",
+      "rank": 1
+    },
+    "Gadap Town Commander City": {
+      "id": "16905",
+      "rank": 1
+    },
+    "Gadap Town Dua Green Farmhouse": {
+      "id": "21797",
+      "rank": 1
+    },
+    "Gadap Town Garden City": {
+      "id": "1350",
+      "rank": 1
+    },
+    "Gadap Town Gulshan e Maymar": {
+      "id": "680",
+      "rank": 1
+    },
+    "Gadap Town Memon Goth": {
+      "id": "1345",
+      "rank": 1
+    },
+    "Gadap Town Memon Goth Road": {
+      "id": "20817",
+      "rank": 1
+    },
+    "Gadap Town Pir Ahmed Zaman Town": {
+      "id": "1235",
+      "rank": 1
+    },
+    "Gadap Town Saima Arabian Villas": {
+      "id": "8856",
+      "rank": 1
+    },
+    "Gadap Town Saima Green Valley": {
+      "id": "17362",
+      "rank": 1
+    },
+    "Gadap Town Sherwani Royal Suites": {
+      "id": "11926",
+      "rank": 1
+    },
+    "Gadap Town Surjani Town": {
+      "id": "319",
+      "rank": 1
+    },
+    "Gadap Town Taiser Town": {
+      "id": "1344",
+      "rank": 1
+    },
+    "Garden West": {
+      "id": "10984",
+      "rank": 0
+    },
+    "Gizri": {
+      "id": "6809",
+      "rank": 0
+    },
+    "Gulberg Town": {
+      "id": "6813",
+      "rank": 0
+    },
+    "Gulistan e Jauhar": {
+      "id": "232",
+      "rank": 0
+    },
+    "Gulistan e Jauhar Abbas Town": {
+      "id": "6856",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Askari 4": {
+      "id": "6648",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 1": {
+      "id": "6823",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 1 A": {
+      "id": "6824",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 10": {
+      "id": "6834",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 11": {
+      "id": "6835",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 12": {
+      "id": "6836",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 14": {
+      "id": "6838",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 15": {
+      "id": "6839",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 16": {
+      "id": "6840",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 17": {
+      "id": "6841",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 18": {
+      "id": "6842",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 19": {
+      "id": "6843",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 2": {
+      "id": "6825",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 20": {
+      "id": "6844",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 3": {
+      "id": "6826",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 3 A": {
+      "id": "6827",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 4": {
+      "id": "6828",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 5": {
+      "id": "6829",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 6": {
+      "id": "6830",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 7": {
+      "id": "6831",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 8": {
+      "id": "6832",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Block 9": {
+      "id": "6833",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Falaknaz Golden Pebbles": {
+      "id": "9698",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Fatima Golf Residency": {
+      "id": "11050",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Gulistan e Jauhar Block 10 A": {
+      "id": "8890",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Gulistan e Jauhar Block 13": {
+      "id": "6837",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Gulistan e Jauhar Block 16 A": {
+      "id": "8889",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Gulistan e Jauhar Block 8 A": {
+      "id": "8887",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Gulistan e Jauhar Block 9 A": {
+      "id": "8888",
+      "rank": 1
+    },
+    "Gulistan e Jauhar KDA Overseas Bungalows": {
+      "id": "19647",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Kings Presidency": {
+      "id": "9174",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Latifi Cooperative Housing Society": {
+      "id": "12397",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Pioneer Cottages": {
+      "id": "6851",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Sachal Goth": {
+      "id": "6855",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Safoora Goth": {
+      "id": "10343",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Saima Mall Residency": {
+      "id": "22364",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Sindh Baloch Housing Society": {
+      "id": "6848",
+      "rank": 1
+    },
+    "Gulistan e Jauhar Zohra Nagar": {
+      "id": "6850",
+      "rank": 1
+    },
+    "Gulshan E Rabia": {
+      "id": "15372",
+      "rank": 0
+    },
+    "Gulshan e Iqbal": {
+      "id": "233",
+      "rank": 0
+    },
+    "Gulshan e Iqbal Town": {
+      "id": "6858",
+      "rank": 0
+    },
+    "Gulshan e Iqbal Town Adamjee Nagar": {
+      "id": "184",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Alamgir Road": {
+      "id": "9655",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Bahadurabad": {
+      "id": "524",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Bangalore Town": {
+      "id": "6905",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town CP Barar Society": {
+      "id": "9654",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town CP Berar Society": {
+      "id": "1335",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Central Govt Coop Housing Society": {
+      "id": "6909",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Dawood Society": {
+      "id": "6903",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Delhi Mercantile Society": {
+      "id": "6859",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Dhoraji Colony": {
+      "id": "217",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Faran Cooperative Housing Society": {
+      "id": "19979",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Gulshan e Jamal": {
+      "id": "13",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Income Tax Coop Housing Society": {
+      "id": "6897",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Jauhar Chowrangi Road": {
+      "id": "11464",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town KDA Officers Society": {
+      "id": "508",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Karachi Memon Society": {
+      "id": "15610",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Kokan Society": {
+      "id": "9146",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Kolachi Cooperative Housing Society": {
+      "id": "15491",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Mohammad Ali Society": {
+      "id": "411",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town National Cement Employees Housing": {
+      "id": "6904",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town National Stadium Colony": {
+      "id": "6908",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town New Town Police Lines": {
+      "id": "6902",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Overseas Society": {
+      "id": "6911",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Royal 8 Icon": {
+      "id": "9735",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Shabirabad Society": {
+      "id": "6907",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Sharfabad": {
+      "id": "313",
+      "rank": 1
+    },
+    "Gulshan e Iqbal Town Shaz Residency": {
+      "id": "13917",
+      "rank": 1
+    },
+    "Gulshan e Umair": {
+      "id": "12226",
+      "rank": 0
+    },
+    "Gulshan e Usman Housing Society": {
+      "id": "10092",
+      "rank": 0
+    },
+    "Guru Mandir Chorangi": {
+      "id": "12114",
+      "rank": 0
+    },
+    "Hawks Bay Scheme 42": {
+      "id": "9046",
+      "rank": 0
+    },
+    "Hawksbay K28 Industrial Zone": {
+      "id": "20535",
+      "rank": 0
+    },
+    "Hill Park": {
+      "id": "758",
+      "rank": 0
+    },
+    "Hub River Road": {
+      "id": "9487",
+      "rank": 0
+    },
+    "II Chundrigar Road": {
+      "id": "530",
+      "rank": 0
+    },
+    "Jamshed Road": {
+      "id": "244",
+      "rank": 0
+    },
+    "Jamshed Road Shazil Heights": {
+      "id": "22660",
+      "rank": 1
+    },
+    "Jamshed Town": {
+      "id": "6916",
+      "rank": 0
+    },
+    "Jamshed Town Akhtar Colony": {
+      "id": "6917",
+      "rank": 1
+    },
+    "Jamshed Town Azam Basti": {
+      "id": "6918",
+      "rank": 1
+    },
+    "Jamshed Town Central Jacob Lines": {
+      "id": "6919",
+      "rank": 1
+    },
+    "Jamshed Town Dural Aman Society": {
+      "id": "6927",
+      "rank": 1
+    },
+    "Jamshed Town Garden East": {
+      "id": "6922",
+      "rank": 1
+    },
+    "Jamshed Town Gulistan e Zafar": {
+      "id": "12003",
+      "rank": 1
+    },
+    "Jamshed Town Gulshan e Zahoor": {
+      "id": "929",
+      "rank": 1
+    },
+    "Jamshed Town Jinnah Society": {
+      "id": "6946",
+      "rank": 1
+    },
+    "Jamshed Town Karachi Administration Employees Society": {
+      "id": "750",
+      "rank": 1
+    },
+    "Jamshed Town PECHS": {
+      "id": "403",
+      "rank": 1
+    },
+    "Jamshed Town Parsi Colony": {
+      "id": "6948",
+      "rank": 1
+    },
+    "Jamshed Town SMCHS Sindhi Muslim Society": {
+      "id": "418",
+      "rank": 1
+    },
+    "Jamshed Town Soldier Bazar": {
+      "id": "317",
+      "rank": 1
+    },
+    "Jinnah Avenue": {
+      "id": "9059",
+      "rank": 0
+    },
+    "Jinnah Avenue Aman Golf View": {
+      "id": "18350",
+      "rank": 1
+    },
+    "Jinnah Avenue Burj Al Jinnah": {
+      "id": "18411",
+      "rank": 1
+    },
+    "Jinnah Avenue Burj Ul Ohad": {
+      "id": "11570",
+      "rank": 1
+    },
+    "Jinnah Avenue Cantt View Tower": {
+      "id": "11102",
+      "rank": 1
+    },
+    "Jinnah Avenue Ibrahim Heaven": {
+      "id": "11470",
+      "rank": 1
+    },
+    "Jinnah Avenue Lania Arcadia": {
+      "id": "11410",
+      "rank": 1
+    },
+    "Jinnah Avenue Metropolis Residency": {
+      "id": "11073",
+      "rank": 1
+    },
+    "Jinnah Avenue Metropolis Signature": {
+      "id": "21570",
+      "rank": 1
+    },
+    "KDA Scheme 1": {
+      "id": "8292",
+      "rank": 0
+    },
+    "KDA Scheme 1 Extension": {
+      "id": "19981",
+      "rank": 0
+    },
+    "KN Gohar Green City": {
+      "id": "14400",
+      "rank": 0
+    },
+    "Kamran Chowrangi": {
+      "id": "12526",
+      "rank": 0
+    },
+    "Karachi Hyderabad Motorway": {
+      "id": "17010",
+      "rank": 0
+    },
+    "Karachi Motorway": {
+      "id": "10147",
+      "rank": 0
+    },
+    "Karachi Motorway Aviation Enclave": {
+      "id": "10963",
+      "rank": 1
+    },
+    "Karachi Motorway Gulmohar City": {
+      "id": "18827",
+      "rank": 1
+    },
+    "Karachi Motorway Rabia Enclave": {
+      "id": "12736",
+      "rank": 1
+    },
+    "Karachi Motorway Saima Villas": {
+      "id": "10570",
+      "rank": 1
+    },
+    "Kashmir Colony": {
+      "id": "10905",
+      "rank": 0
+    },
+    "Kashmir Road": {
+      "id": "9922",
+      "rank": 0
+    },
+    "Kemari Town": {
+      "id": "6957",
+      "rank": 0
+    },
+    "Khalid Bin Walid Road": {
+      "id": "253",
+      "rank": 0
+    },
+    "Khayaban e Ittehad Road": {
+      "id": "9991",
+      "rank": 0
+    },
+    "Korangi": {
+      "id": "255",
+      "rank": 0
+    },
+    "Korangi Allahwala Town": {
+      "id": "7056",
+      "rank": 1
+    },
+    "Korangi Bagh e Korangi": {
+      "id": "8539",
+      "rank": 1
+    },
+    "Korangi Bhittai Colony": {
+      "id": "7059",
+      "rank": 1
+    },
+    "Korangi Creek Cantonment": {
+      "id": "6642",
+      "rank": 1
+    },
+    "Korangi Darusslam Society": {
+      "id": "7057",
+      "rank": 1
+    },
+    "Korangi Industrial Area": {
+      "id": "9242",
+      "rank": 1
+    },
+    "Korangi KDA Employees Society Korangi": {
+      "id": "13027",
+      "rank": 1
+    },
+    "Korangi Lucknow Society": {
+      "id": "7054",
+      "rank": 1
+    },
+    "Korangi MBCHS Makhdoom Bilawal Society": {
+      "id": "7060",
+      "rank": 1
+    },
+    "Korangi Nasir Colony": {
+      "id": "7050",
+      "rank": 1
+    },
+    "Korangi P T Housing Society": {
+      "id": "7055",
+      "rank": 1
+    },
+    "Korangi Road": {
+      "id": "12393",
+      "rank": 1
+    },
+    "Korangi Sector 31 G": {
+      "id": "12457",
+      "rank": 1
+    },
+    "Korangi Sector 32 D": {
+      "id": "18618",
+      "rank": 1
+    },
+    "Korangi Sector 34 1": {
+      "id": "18335",
+      "rank": 1
+    },
+    "Korangi Sector 48 B": {
+      "id": "17280",
+      "rank": 1
+    },
+    "Korangi Sector 48 E": {
+      "id": "18761",
+      "rank": 1
+    },
+    "Korangi Sector 48 F1": {
+      "id": "18338",
+      "rank": 1
+    },
+    "Korangi Sector 5": {
+      "id": "22161",
+      "rank": 1
+    },
+    "Korangi Sector 50 A": {
+      "id": "17276",
+      "rank": 1
+    },
+    "Korangi Sector 51 A": {
+      "id": "17272",
+      "rank": 1
+    },
+    "Korangi Zaman Town": {
+      "id": "7051",
+      "rank": 1
+    },
+    "Landhi": {
+      "id": "402",
+      "rank": 0
+    },
+    "Liaqatabad": {
+      "id": "681",
+      "rank": 0
+    },
+    "Liaquat Avenue": {
+      "id": "9204",
+      "rank": 0
+    },
+    "MA Jinnah Road": {
+      "id": "475",
+      "rank": 0
+    },
+    "Malir": {
+      "id": "476",
+      "rank": 0
+    },
+    "Malir Anwar e Ibrahim": {
+      "id": "15683",
+      "rank": 1
+    },
+    "Malir Falaknaz Dreams": {
+      "id": "9697",
+      "rank": 1
+    },
+    "Malir Falaknaz Excellency": {
+      "id": "15655",
+      "rank": 1
+    },
+    "Malir Falaknaz Presidency": {
+      "id": "9700",
+      "rank": 1
+    },
+    "Malir Falcon Complex New Malir": {
+      "id": "9582",
+      "rank": 1
+    },
+    "Malir Golden Town": {
+      "id": "9593",
+      "rank": 1
+    },
+    "Malir Gulshan e Rafi": {
+      "id": "7305",
+      "rank": 1
+    },
+    "Malir Halt": {
+      "id": "9589",
+      "rank": 1
+    },
+    "Malir Jaffar e Tayyar": {
+      "id": "7128",
+      "rank": 1
+    },
+    "Malir Jamia Millia Road": {
+      "id": "9597",
+      "rank": 1
+    },
+    "Malir Kalaboard": {
+      "id": "9594",
+      "rank": 1
+    },
+    "Malir Kausar Town": {
+      "id": "7137",
+      "rank": 1
+    },
+    "Malir Kazimabad": {
+      "id": "1463",
+      "rank": 1
+    },
+    "Malir Khokhrapar": {
+      "id": "7130",
+      "rank": 1
+    },
+    "Malir Link To Super Highway": {
+      "id": "10918",
+      "rank": 0
+    },
+    "Malir Link To Super Highway Burj Ul Imran Apartments": {
+      "id": "15055",
+      "rank": 1
+    },
+    "Malir Link To Super Highway Cantt View Lodges": {
+      "id": "10924",
+      "rank": 1
+    },
+    "Malir Link To Super Highway Hakeem Villas": {
+      "id": "22509",
+      "rank": 1
+    },
+    "Malir Link To Super Highway Karachi Revenue Judicial CHS": {
+      "id": "12770",
+      "rank": 1
+    },
+    "Malir Link To Super Highway Roomi Icon": {
+      "id": "19310",
+      "rank": 1
+    },
+    "Malir Link To Super Highway Saima Jinnah Icon": {
+      "id": "18184",
+      "rank": 1
+    },
+    "Malir Link To Super Highway Saima Paari Avenue": {
+      "id": "22452",
+      "rank": 1
+    },
+    "Malir Link To Super Highway Shanzil Exlcusive": {
+      "id": "21590",
+      "rank": 1
+    },
+    "Malir Millat Garden": {
+      "id": "9595",
+      "rank": 1
+    },
+    "Malir Model Colony Malir": {
+      "id": "518",
+      "rank": 1
+    },
+    "Malir Moinabad": {
+      "id": "7136",
+      "rank": 1
+    },
+    "Malir Pak Kausar Town": {
+      "id": "9592",
+      "rank": 1
+    },
+    "Malir Raza Residency": {
+      "id": "21565",
+      "rank": 1
+    },
+    "Malir Roomi Residency": {
+      "id": "16680",
+      "rank": 1
+    },
+    "Malir Saima Elite Villas": {
+      "id": "10096",
+      "rank": 1
+    },
+    "Malir Saima Jinnah Avenue": {
+      "id": "13172",
+      "rank": 1
+    },
+    "Malir Saudabad": {
+      "id": "7132",
+      "rank": 1
+    },
+    "Malir Tariq Bin Ziyad Housing Society": {
+      "id": "6651",
+      "rank": 1
+    },
+    "Malir Tipu Sultan Society": {
+      "id": "9421",
+      "rank": 1
+    },
+    "Malir Town Residency": {
+      "id": "13842",
+      "rank": 1
+    },
+    "Manzoor Colony": {
+      "id": "267",
+      "rank": 0
+    },
+    "Maskan Chowrangi": {
+      "id": "11622",
+      "rank": 0
+    },
+    "Mehmoodabad": {
+      "id": "9201",
+      "rank": 0
+    },
+    "Metrovil Colony": {
+      "id": "14234",
+      "rank": 0
+    },
+    "Muhammad Bin Qasim Co operative Housing Society": {
+      "id": "11639",
+      "rank": 0
+    },
+    "Muslimabad Society": {
+      "id": "12425",
+      "rank": 0
+    },
+    "National Highway": {
+      "id": "474",
+      "rank": 0
+    },
+    "Naval Colony": {
+      "id": "6650",
+      "rank": 0
+    },
+    "Navy Housing Scheme Karsaz": {
+      "id": "11579",
+      "rank": 0
+    },
+    "Navy Housing Scheme Karsaz Navy Housing Scheme Karsaz Phase 1": {
+      "id": "11580",
+      "rank": 1
+    },
+    "Navy Housing Scheme Karsaz Navy Housing Scheme Karsaz Phase 2": {
+      "id": "11581",
+      "rank": 1
+    },
+    "Navy Housing Scheme Karsaz Navy Housing Scheme Karsaz Phase 3": {
+      "id": "11582",
+      "rank": 1
+    },
+    "Navy Housing Scheme Karsaz Navy Housing Scheme Karsaz Road": {
+      "id": "9198",
+      "rank": 1
+    },
+    "Naya Nazimabad": {
+      "id": "10079",
+      "rank": 0
+    },
+    "Naya Nazimabad Naya Nazimabad Block A": {
+      "id": "14291",
+      "rank": 1
+    },
+    "Naya Nazimabad Naya Nazimabad Block B": {
+      "id": "14292",
+      "rank": 1
+    },
+    "Naya Nazimabad Naya Nazimabad Block C": {
+      "id": "14293",
+      "rank": 1
+    },
+    "Naya Nazimabad Naya Nazimabad Block D": {
+      "id": "14294",
+      "rank": 1
+    },
+    "Naya Nazimabad Naya Nazimabad Block M": {
+      "id": "14297",
+      "rank": 1
+    },
+    "Nazimabad": {
+      "id": "278",
+      "rank": 0
+    },
+    "Nazimabad 1": {
+      "id": "7078",
+      "rank": 1
+    },
+    "Nazimabad 2": {
+      "id": "7079",
+      "rank": 1
+    },
+    "Nazimabad 3": {
+      "id": "7080",
+      "rank": 1
+    },
+    "Nazimabad 4": {
+      "id": "7081",
+      "rank": 1
+    },
+    "Nazimabad 5": {
+      "id": "7082",
+      "rank": 1
+    },
+    "Nazimabad Block 5C": {
+      "id": "7085",
+      "rank": 1
+    },
+    "Nazimabad Block 5D": {
+      "id": "7086",
+      "rank": 1
+    },
+    "Nazimabad Block 5E": {
+      "id": "7087",
+      "rank": 1
+    },
+    "New Karachi": {
+      "id": "1304",
+      "rank": 0
+    },
+    "Nooriabad": {
+      "id": "12092",
+      "rank": 0
+    },
+    "Nooriabad Industrial Area": {
+      "id": "9045",
+      "rank": 0
+    },
+    "North Karachi": {
+      "id": "282",
+      "rank": 0
+    },
+    "North Karachi Buffer Zone": {
+      "id": "1343",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 1 A4": {
+      "id": "19606",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 11 C1": {
+      "id": "9047",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 11 C2": {
+      "id": "9049",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 11 C3": {
+      "id": "9048",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 11 H": {
+      "id": "12603",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 11K": {
+      "id": "19200",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 14 B": {
+      "id": "9781",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 14A": {
+      "id": "19603",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 3": {
+      "id": "18831",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 4": {
+      "id": "8859",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 5 B1": {
+      "id": "19018",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 5 C": {
+      "id": "7154",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 5 H": {
+      "id": "19648",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 5 K": {
+      "id": "12787",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 5L": {
+      "id": "19202",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 5M": {
+      "id": "11716",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 7 D1": {
+      "id": "19019",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 7 D2": {
+      "id": "12436",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 7 D3": {
+      "id": "8892",
+      "rank": 1
+    },
+    "North Karachi North Karachi Sector 7 D4": {
+      "id": "19020",
+      "rank": 1
+    },
+    "North Karachi Sector 10": {
+      "id": "7183",
+      "rank": 1
+    },
+    "North Karachi Sector 11A": {
+      "id": "7184",
+      "rank": 1
+    },
+    "North Karachi Sector 11B": {
+      "id": "7185",
+      "rank": 1
+    },
+    "North Karachi Sector 11C": {
+      "id": "7186",
+      "rank": 1
+    },
+    "North Karachi Sector 11E": {
+      "id": "7188",
+      "rank": 1
+    },
+    "North Karachi Sector 11I": {
+      "id": "7191",
+      "rank": 1
+    },
+    "North Karachi Sector 11L": {
+      "id": "7193",
+      "rank": 1
+    },
+    "North Karachi Sector 15 B": {
+      "id": "7201",
+      "rank": 1
+    },
+    "North Karachi Sector 15A": {
+      "id": "7194",
+      "rank": 1
+    },
+    "North Karachi Sector 8": {
+      "id": "7181",
+      "rank": 1
+    },
+    "North Karachi Sector 9": {
+      "id": "7182",
+      "rank": 1
+    },
+    "North Nazimabad": {
+      "id": "11",
+      "rank": 0
+    },
+    "North Nazimabad Al Rauf Sky Corner": {
+      "id": "21362",
+      "rank": 1
+    },
+    "North Nazimabad Block A": {
+      "id": "7209",
+      "rank": 1
+    },
+    "North Nazimabad Block B": {
+      "id": "7210",
+      "rank": 1
+    },
+    "North Nazimabad Block C": {
+      "id": "7211",
+      "rank": 1
+    },
+    "North Nazimabad Block D": {
+      "id": "7212",
+      "rank": 1
+    },
+    "North Nazimabad Block E": {
+      "id": "7213",
+      "rank": 1
+    },
+    "North Nazimabad Block F": {
+      "id": "7214",
+      "rank": 1
+    },
+    "North Nazimabad Block G": {
+      "id": "7215",
+      "rank": 1
+    },
+    "North Nazimabad Block H": {
+      "id": "7216",
+      "rank": 1
+    },
+    "North Nazimabad Block I": {
+      "id": "7217",
+      "rank": 1
+    },
+    "North Nazimabad Block J": {
+      "id": "7218",
+      "rank": 1
+    },
+    "North Nazimabad Block K": {
+      "id": "7219",
+      "rank": 1
+    },
+    "North Nazimabad Block L": {
+      "id": "7220",
+      "rank": 1
+    },
+    "North Nazimabad Block M": {
+      "id": "7221",
+      "rank": 1
+    },
+    "North Nazimabad Block N": {
+      "id": "7222",
+      "rank": 1
+    },
+    "North Nazimabad Nagan Chowrangi": {
+      "id": "1232",
+      "rank": 1
+    },
+    "North Nazimabad North Nazimabad Block Q": {
+      "id": "8946",
+      "rank": 1
+    },
+    "North Nazimabad North Nazimabad Block R": {
+      "id": "8947",
+      "rank": 1
+    },
+    "North Nazimabad North Nazimabad Block S": {
+      "id": "8944",
+      "rank": 1
+    },
+    "North Nazimabad North Nazimabad Block T": {
+      "id": "8943",
+      "rank": 1
+    },
+    "North Nazimabad North Nazimabad Block W": {
+      "id": "8948",
+      "rank": 1
+    },
+    "North Nazimabad Shadman": {
+      "id": "685",
+      "rank": 1
+    },
+    "Northern Bypass": {
+      "id": "1241",
+      "rank": 0
+    },
+    "Numaish Chowrangi": {
+      "id": "12637",
+      "rank": 0
+    },
+    "Oasis Park Residencia": {
+      "id": "17011",
+      "rank": 0
+    },
+    "Old Clifton": {
+      "id": "9052",
+      "rank": 0
+    },
+    "Old Ravians Co Operative Housing Society": {
+      "id": "9149",
+      "rank": 0
+    },
+    "Orangi Town": {
+      "id": "682",
+      "rank": 0
+    },
+    "P T Colony": {
+      "id": "11233",
+      "rank": 0
+    },
+    "PIB Colony": {
+      "id": "6894",
+      "rank": 0
+    },
+    "Pak Ideal Cooperative Housing Society": {
+      "id": "10614",
+      "rank": 0
+    },
+    "Police Society": {
+      "id": "12337",
+      "rank": 0
+    },
+    "Qayyumabad": {
+      "id": "7254",
+      "rank": 0
+    },
+    "Rashid Minhas Road": {
+      "id": "301",
+      "rank": 0
+    },
+    "Rashid Minhas Road Lakhani Presidency": {
+      "id": "10550",
+      "rank": 1
+    },
+    "Rashid Minhas Road Lucky One Apartment": {
+      "id": "11029",
+      "rank": 1
+    },
+    "Rashid Minhas Road Saima Royal Residency": {
+      "id": "10509",
+      "rank": 1
+    },
+    "Rufi Lake Drive Apartments": {
+      "id": "11013",
+      "rank": 0
+    },
+    "Rufi Rose Petals": {
+      "id": "9973",
+      "rank": 0
+    },
+    "Saadi Road": {
+      "id": "8849",
+      "rank": 0
+    },
+    "Saadi Road Sanober Twin Tower": {
+      "id": "11047",
+      "rank": 1
+    },
+    "Saadi Road Tulip Tower": {
+      "id": "10827",
+      "rank": 1
+    },
+    "Saddar": {
+      "id": "304",
+      "rank": 1
+    },
+    "Saddar Town": {
+      "id": "7269",
+      "rank": 0
+    },
+    "Saddar Town Gazdarabad": {
+      "id": "7272",
+      "rank": 1
+    },
+    "Saharanpur Cooperative Housing Society": {
+      "id": "9748",
+      "rank": 0
+    },
+    "Saima Luxury Homes": {
+      "id": "10136",
+      "rank": 0
+    },
+    "Scheme 33": {
+      "id": "495",
+      "rank": 0
+    },
+    "Scheme 33 Ahsan Dreamland": {
+      "id": "11224",
+      "rank": 1
+    },
+    "Scheme 33 Al Fatah Brishna Heights": {
+      "id": "21490",
+      "rank": 1
+    },
+    "Scheme 33 Al Mehran Cooperative Housing Scheme": {
+      "id": "12751",
+      "rank": 1
+    },
+    "Scheme 33 Ali Garh Society": {
+      "id": "9215",
+      "rank": 1
+    },
+    "Scheme 33 Andleeb Cooperative Housing Society": {
+      "id": "13849",
+      "rank": 1
+    },
+    "Scheme 33 Areesha Villas": {
+      "id": "19292",
+      "rank": 1
+    },
+    "Scheme 33 Central Information Cooperative Housing Society": {
+      "id": "9039",
+      "rank": 1
+    },
+    "Scheme 33 Chapal Sun City": {
+      "id": "15265",
+      "rank": 1
+    },
+    "Scheme 33 Commander Heights": {
+      "id": "15806",
+      "rank": 1
+    },
+    "Scheme 33 Country Apartment": {
+      "id": "14200",
+      "rank": 1
+    },
+    "Scheme 33 Country Comforts Appartment": {
+      "id": "14201",
+      "rank": 1
+    },
+    "Scheme 33 Country Heights": {
+      "id": "14199",
+      "rank": 1
+    },
+    "Scheme 33 Crystal Cottages": {
+      "id": "21368",
+      "rank": 1
+    },
+    "Scheme 33 Daniyal Residency": {
+      "id": "10578",
+      "rank": 1
+    },
+    "Scheme 33 Federal Government Employees Housing Foundation": {
+      "id": "10621",
+      "rank": 1
+    },
+    "Scheme 33 Grey Noor Tower Shopping Mall": {
+      "id": "10106",
+      "rank": 1
+    },
+    "Scheme 33 Gulshan E Elahi": {
+      "id": "12921",
+      "rank": 1
+    },
+    "Scheme 33 Gulshan e Azeem": {
+      "id": "9218",
+      "rank": 1
+    },
+    "Scheme 33 Gulshan e Kaneez Fatima": {
+      "id": "6885",
+      "rank": 1
+    },
+    "Scheme 33 Gulzar e Hijri": {
+      "id": "235",
+      "rank": 1
+    },
+    "Scheme 33 Gwalior Cooperative Housing Society": {
+      "id": "9074",
+      "rank": 1
+    },
+    "Scheme 33 Hadiabad": {
+      "id": "9143",
+      "rank": 1
+    },
+    "Scheme 33 Hanas Society": {
+      "id": "9185",
+      "rank": 1
+    },
+    "Scheme 33 Hansa Society": {
+      "id": "9217",
+      "rank": 1
+    },
+    "Scheme 33 Hashimabad Cooperative Housing Society": {
+      "id": "9188",
+      "rank": 1
+    },
+    "Scheme 33 KDA Road": {
+      "id": "20524",
+      "rank": 1
+    },
+    "Scheme 33 KESC Housing Society": {
+      "id": "9075",
+      "rank": 1
+    },
+    "Scheme 33 Karachi Memon Cooperative Housing Society": {
+      "id": "9186",
+      "rank": 1
+    },
+    "Scheme 33 Karachi Rajput Co operative Housing Society": {
+      "id": "18876",
+      "rank": 1
+    },
+    "Scheme 33 Karachi University Housing Society": {
+      "id": "9184",
+      "rank": 1
+    },
+    "Scheme 33 Lakhani Fantasia": {
+      "id": "11734",
+      "rank": 1
+    },
+    "Scheme 33 Lawyers Colony Karachi Bar Cooperative Housing Society": {
+      "id": "9524",
+      "rank": 1
+    },
+    "Scheme 33 Meerut Society": {
+      "id": "9078",
+      "rank": 1
+    },
+    "Scheme 33 Memon Nagar": {
+      "id": "6886",
+      "rank": 1
+    },
+    "Scheme 33 Muslim Cutchi Khatri Society": {
+      "id": "21677",
+      "rank": 1
+    },
+    "Scheme 33 Nipa Employees Cooperative Housing Scheme": {
+      "id": "18215",
+      "rank": 1
+    },
+    "Scheme 33 Noman Residencia": {
+      "id": "10377",
+      "rank": 1
+    },
+    "Scheme 33 Pakistan Air Crew Cooperative Housing Society": {
+      "id": "9097",
+      "rank": 1
+    },
+    "Scheme 33 Pir Gul Hassan Town": {
+      "id": "9523",
+      "rank": 1
+    },
+    "Scheme 33 Prem Villas Phase 2": {
+      "id": "15295",
+      "rank": 1
+    },
+    "Scheme 33 Rafi Premier Residency": {
+      "id": "15294",
+      "rank": 1
+    },
+    "Scheme 33 Rok Cooperative Housing Society": {
+      "id": "9325",
+      "rank": 1
+    },
+    "Scheme 33 Rufi Greenland": {
+      "id": "14098",
+      "rank": 1
+    },
+    "Scheme 33 Saadabad Cooperative Housing Society": {
+      "id": "10429",
+      "rank": 1
+    },
+    "Scheme 33 Saadi Garden": {
+      "id": "9087",
+      "rank": 1
+    },
+    "Scheme 33 Saadi Town": {
+      "id": "6853",
+      "rank": 1
+    },
+    "Scheme 33 Sadat e Amroha Coop Housing Society": {
+      "id": "6854",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 15 A": {
+      "id": "9310",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 16 A": {
+      "id": "9305",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 17 A": {
+      "id": "9298",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 18 A": {
+      "id": "9320",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 19 A": {
+      "id": "9304",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 20 A": {
+      "id": "9309",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 21 A": {
+      "id": "9303",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 24 A": {
+      "id": "9314",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 25 A": {
+      "id": "9315",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 27 A": {
+      "id": "9318",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 3 A": {
+      "id": "9322",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 31": {
+      "id": "13688",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 32": {
+      "id": "13690",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 34 A": {
+      "id": "9291",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 35 A": {
+      "id": "9297",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 36 A": {
+      "id": "14112",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 38 A": {
+      "id": "10361",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 44": {
+      "id": "22360",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 49 A": {
+      "id": "13686",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 50": {
+      "id": "9312",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 51 A": {
+      "id": "12042",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 52 A": {
+      "id": "9301",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 53 A": {
+      "id": "12753",
+      "rank": 1
+    },
+    "Scheme 33 Scheme 33 Sector 6 A": {
+      "id": "9295",
+      "rank": 1
+    },
+    "Scheme 33 Soomra Society": {
+      "id": "12877",
+      "rank": 1
+    },
+    "Scheme 33 White House Garden Society": {
+      "id": "21391",
+      "rank": 1
+    },
+    "Scheme 33 Zeenatabad": {
+      "id": "9195",
+      "rank": 1
+    },
+    "Scheme 45": {
+      "id": "1026",
+      "rank": 0
+    },
+    "Sea View Apartments": {
+      "id": "7292",
+      "rank": 0
+    },
+    "Seven Wonders City": {
+      "id": "9642",
+      "rank": 0
+    },
+    "Shah Faisal Town": {
+      "id": "774",
+      "rank": 0
+    },
+    "Shah Faisal Town Al Falah Society": {
+      "id": "7293",
+      "rank": 1
+    },
+    "Shah Faisal Town Al Ghaffar Nagori City": {
+      "id": "20724",
+      "rank": 1
+    },
+    "Shah Faisal Town Azeem Pura": {
+      "id": "13795",
+      "rank": 1
+    },
+    "Shah Faisal Town Bagh E Rafi": {
+      "id": "14416",
+      "rank": 1
+    },
+    "Shah Faisal Town Bagh e Malir": {
+      "id": "7307",
+      "rank": 1
+    },
+    "Shah Faisal Town Delhi Saudagaran Society": {
+      "id": "15296",
+      "rank": 1
+    },
+    "Shah Faisal Town Drigh Colony": {
+      "id": "7294",
+      "rank": 1
+    },
+    "Shah Faisal Town Green Town": {
+      "id": "7298",
+      "rank": 1
+    },
+    "Shah Faisal Town Gulshan E Muneer": {
+      "id": "16168",
+      "rank": 1
+    },
+    "Shah Faisal Town Muhammad Ali Shaheed Society": {
+      "id": "16164",
+      "rank": 1
+    },
+    "Shah Faisal Town Natha Khan Goth": {
+      "id": "7296",
+      "rank": 1
+    },
+    "Shah Faisal Town Rafah e Aam": {
+      "id": "1370",
+      "rank": 1
+    },
+    "Shah Faisal Town Rafi Garden": {
+      "id": "16167",
+      "rank": 1
+    },
+    "Shah Faisal Town Salman Farsi Society": {
+      "id": "13213",
+      "rank": 1
+    },
+    "Shah Faisal Town Shah Faisal Town Block 1": {
+      "id": "20036",
+      "rank": 1
+    },
+    "Shah Faisal Town Shah Faisal Town Block 2": {
+      "id": "20037",
+      "rank": 1
+    },
+    "Shah Faisal Town Shaheed Abdullah Murad Housing City": {
+      "id": "15297",
+      "rank": 1
+    },
+    "Shah Faisal Town Shamsi Society": {
+      "id": "7300",
+      "rank": 1
+    },
+    "Shaheed Millat Road": {
+      "id": "413",
+      "rank": 0
+    },
+    "Shaheed Millat Road Kings Luxury Apartments": {
+      "id": "8817",
+      "rank": 1
+    },
+    "Shaheed e Millat Expressway": {
+      "id": "10171",
+      "rank": 0
+    },
+    "Shahra e Faisal": {
+      "id": "310",
+      "rank": 0
+    },
+    "Shahra e Faisal Falaknaz Plaza": {
+      "id": "21452",
+      "rank": 1
+    },
+    "Shahra e Faisal Shah Faisal Colony": {
+      "id": "678",
+      "rank": 1
+    },
+    "Shahra e Qaideen": {
+      "id": "531",
+      "rank": 0
+    },
+    "Shahra e Usman": {
+      "id": "7311",
+      "rank": 0
+    },
+    "Shahrah e Pakistan": {
+      "id": "12728",
+      "rank": 0
+    },
+    "Sindh Industrial Trading Estate SITE": {
+      "id": "683",
+      "rank": 0
+    },
+    "Siraj ud Daula Road": {
+      "id": "12420",
+      "rank": 0
+    },
+    "Suparco Road": {
+      "id": "10698",
+      "rank": 0
+    },
+    "Suparco Road Samrina Boulevard": {
+      "id": "22315",
+      "rank": 1
+    },
+    "Suparco Road Sawera Enclave": {
+      "id": "21849",
+      "rank": 1
+    },
+    "Suparco Road Taloo Gold Residency": {
+      "id": "10737",
+      "rank": 1
+    },
+    "Super Highway": {
+      "id": "414",
+      "rank": 0
+    },
+    "Surti Muslim Co Operative Housing Society": {
+      "id": "11846",
+      "rank": 0
+    },
+    "Tariq Road": {
+      "id": "532",
+      "rank": 0
+    },
+    "Tipu Sultan Road": {
+      "id": "415",
+      "rank": 0
+    },
+    "University Road": {
+      "id": "324",
+      "rank": 0
+    },
+    "University Road Al Madni Heights": {
+      "id": "22612",
+      "rank": 1
+    },
+    "University Road Burj Ul Harmain": {
+      "id": "9674",
+      "rank": 1
+    },
+    "University Road City Tower And Shopping Mall": {
+      "id": "10367",
+      "rank": 1
+    },
+    "University Road Old Sabzi Mandi": {
+      "id": "18416",
+      "rank": 1
+    },
+    "University Road Rufi Dream City": {
+      "id": "11380",
+      "rank": 1
+    },
+    "University Road Safari Enclave Apartments": {
+      "id": "10971",
+      "rank": 1
+    },
+    "University Road Shahmir Residency": {
+      "id": "11725",
+      "rank": 1
+    },
+    "University Road Urban Twin Towers": {
+      "id": "11667",
+      "rank": 1
+    },
+    "Yousaf Goth": {
+      "id": "17705",
+      "rank": 0
+    },
+    "Zamzama": {
+      "id": "416",
+      "rank": 0
+    }
+  }
+}

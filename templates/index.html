@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">
+      <span class="dot" aria-hidden="true"></span>
+      3 sources &middot; {{ areas | length }} Karachi areas
+    </span>
+    <h1>Know what an area is<br><em>actually</em> worth</h1>
+    <p class="hero-sub">
+      Marla merges live listings from Zameen, hamariweb and OLX, then scores any
+      Karachi neighbourhood out of 10 on real prices, measured yields and market
+      depth. Not guesswork.
+    </p>
+
+    <ul class="hero-proof">
+      <li><strong>Three portals merged</strong>, duplicates removed</li>
+      <li><strong>Real rents</strong>, not a percentage rule of thumb</li>
+      <li><strong>True market size</strong>, not a sample count</li>
+      <li><strong>Unmeasured stays unmeasured</strong> — nothing invented</li>
+    </ul>
+  </div>
+</section>
+
+<section class="search-section">
+  <div class="wrap">
+    <div class="search-card">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <label for="area-input" class="sr-only">Area or question</label>
+          <input type="text" id="area-input" autocomplete="off" spellcheck="false"
+                 role="combobox" aria-expanded="false" aria-autocomplete="list"
+                 aria-controls="suggestions"
+                 placeholder="Try &ldquo;DHA Phase 6&rdquo; or &ldquo;flats in Clifton under 3 crore&rdquo;">
+          <ul class="suggestions" id="suggestions" role="listbox" aria-label="Area suggestions"></ul>
+        </div>
+
+        <div class="type-group" role="group" aria-label="Property type">
+          <button type="button" class="type-btn" data-type="House" aria-pressed="true">House</button>
+          <button type="button" class="type-btn" data-type="Flat" aria-pressed="false">Flat</button>
+          <button type="button" class="type-btn" data-type="Plot" aria-pressed="false">Plot</button>
+        </div>
+
+        <button type="button" class="btn-primary" id="search-btn">
+          Analyse
+        </button>
+      </div>
+    </div>
+
+    <div class="examples">
+      <span class="examples-label">Try:</span>
+      <button type="button" class="chip" data-area="DHA Phase 6" data-type="House">DHA Phase 6</button>
+      <button type="button" class="chip" data-area="Clifton" data-type="Flat">Clifton flats</button>
+      <button type="button" class="chip" data-area="Bahria Town Karachi" data-type="Plot">Bahria plots</button>
+      <button type="button" class="chip" data-area="Gulshan e Iqbal" data-type="Flat">Gulshan flats</button>
+      <button type="button" class="chip" data-area="North Nazimabad" data-type="House">North Nazimabad</button>
+    </div>
+
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="loading-text" id="loading-text">Analysing the market&hellip;</p>
+      <p class="loading-sub" id="loading-sub">Reading listings for this area.</p>
+      <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div id="results" aria-live="polite"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script id="bootstrap-data" type="application/json">
+  {{ {'areas': areas, 'aiEnabled': ai_enabled} | tojson }}
+</script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

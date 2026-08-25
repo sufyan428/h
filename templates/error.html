@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}{{ code }} — Marla{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="prose" style="text-align:center">
+    <h1 style="font-size:64px;letter-spacing:-0.04em;color:var(--accent)">{{ code }}</h1>
+    <p class="lead">{{ message }}</p>
+    <p style="margin-top:24px"><a href="/" class="btn-primary" style="display:inline-block;color:#fff;text-decoration:none">Back to analysis</a></p>
+  </div>
+</div>
+{% endblock %}

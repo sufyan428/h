@@ -1,0 +1,33 @@
+# Karachi Property Investment Score — dependencies
+# Install:  pip install -r requirements.txt
+
+# --- Web framework ---
+Flask==3.0.3
+flask-cors==4.0.1
+Werkzeug==3.0.3
+
+# --- Storage ---
+# SQLite is stdlib and needs nothing. Supabase is optional: the app
+# falls back to SQLite automatically when it is absent or unreachable.
+supabase==2.5.0
+
+# --- Scraping ---
+requests==2.32.3
+beautifulsoup4==4.12.3
+lxml==5.2.2
+
+# --- Config ---
+python-dotenv==1.0.1
+
+# --- Production server ---
+gunicorn==22.0.0
+
+# NOTE: pandas, numpy, selenium, fake-useragent and plotly were removed.
+#   pandas/numpy  -> replaced by the stdlib `statistics` module; the app
+#                    never needed a DataFrame for lists of a few hundred rows
+#                    (~250MB of wheels for a median and a standard deviation).
+#   selenium      -> never imported; Zameen renders server-side.
+#   fake-useragent-> never imported, and rotating agents is not needed at
+#                    this request volume.
+#   plotly        -> charts are now hand-built SVG in static/js/charts.js,
+#                    which follows the CSS theme and needs no CDN.

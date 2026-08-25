@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Area rankings — Marla{% endblock %}
+{% block description %}Every Karachi area Marla has analysed, ranked by investment score, rental yield, price and market depth.{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding-bottom:24px">
+  <div class="wrap">
+    <span class="eyebrow">
+      <span class="dot" aria-hidden="true"></span>
+      Ranked from measured data
+    </span>
+    <h1>Which area, not<br><em>which listing</em></h1>
+    <p class="hero-sub">
+      Property portals show you listings inside an area you have already picked.
+      This ranks the areas themselves — by score, by measured yield, by how deep
+      the market actually is.
+    </p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="card" style="margin-bottom:16px">
+    <div class="rank-controls">
+      <div class="control-group" role="group" aria-label="Property type">
+        <span class="control-label">Type</span>
+        <div class="type-group">
+          <button type="button" class="type-btn" data-filter="" aria-pressed="true">All</button>
+          <button type="button" class="type-btn" data-filter="House" aria-pressed="false">House</button>
+          <button type="button" class="type-btn" data-filter="Flat" aria-pressed="false">Flat</button>
+          <button type="button" class="type-btn" data-filter="Plot" aria-pressed="false">Plot</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Rank by</span>
+        <div class="type-group">
+          <button type="button" class="type-btn" data-sort="score" aria-pressed="true">Score</button>
+          <button type="button" class="type-btn" data-sort="yield" aria-pressed="false">Yield</button>
+          <button type="button" class="type-btn" data-sort="price" aria-pressed="false">Cheapest</button>
+          <button type="button" class="type-btn" data-sort="listings" aria-pressed="false">Market size</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rankings-host" aria-live="polite">
+    <div class="card state-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="state-msg" style="margin-top:12px">Loading rankings&hellip;</p>
+    </div>
+  </div>
+
+  <div style="height:48px"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rankings.js') }}"></script>
+{% endblock %}

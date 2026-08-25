@@ -1,0 +1,24 @@
+{#
+  Marla brand mark.
+  ------------------------------------------------------------
+  A land parcel subdivided into four plots, with one plot filled
+  in coral — the scored plot. Drawn as inline SVG so it inherits
+  the theme, stays crisp at any size, and costs no extra request.
+
+  Usage:  {% with size=30 %}{% include "_logo.html" %}{% endwith %}
+#}
+<svg class="logo-mark" viewBox="0 0 32 32" width="{{ size | default(30) }}"
+     height="{{ size | default(30) }}" fill="none" aria-hidden="true"
+     xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8.5"
+        fill="var(--logo-bg, #d97757)"/>
+  <g stroke="var(--logo-line, rgba(255,255,255,0.55))" stroke-width="1.6"
+     stroke-linecap="round">
+    <path d="M16 7.5v17"/>
+    <path d="M7.5 16h17"/>
+  </g>
+  <rect x="17.4" y="8.9" width="5.7" height="5.7" rx="1.5"
+        fill="var(--logo-fill, #ffffff)"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8.5"
+        stroke="var(--logo-border, rgba(0,0,0,0.08))"/>
+</svg>
