@@ -220,6 +220,16 @@ def _register_routes(app: Flask) -> None:
 
     # --- Pages ---------------------------------------------------
 
+    @app.route("/favicon.ico")
+    def favicon():
+        import os
+        from flask import send_from_directory
+        return send_from_directory(
+            os.path.join(app.root_path, "static", "img"),
+            "favicon.svg",
+            mimetype="image/svg+xml",
+        )
+
     @app.route("/")
     def index():
         try:
