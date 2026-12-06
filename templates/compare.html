@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Compare Areas | Marla{% endblock %}
+{% block description %}Compare two to four Karachi neighbourhoods side by side on score, median price, price per Marla, rental yield, and market depth.{% endblock %}
+
+{% block content %}
+<section class="hero hero-compact">
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">Side by side</p>
+    <h1>Compare Karachi areas</h1>
+    <p class="hero-sub">
+      Pick two or three neighbourhoods of the same property type to compare scores, asking prices, measured yields, and liquidity side by side.
+    </p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="card compare-card">
+    <div class="compare-form">
+      <div class="compare-field">
+        <label for="compare-area-1">Area 1</label>
+        <input id="compare-area-1" list="karachi-areas" value="DHA Phase 6" placeholder="e.g. DHA Phase 6">
+      </div>
+      <div class="compare-field">
+        <label for="compare-area-2">Area 2</label>
+        <input id="compare-area-2" list="karachi-areas" value="DHA Phase 8" placeholder="e.g. DHA Phase 8">
+      </div>
+      <div class="compare-field">
+        <label for="compare-area-3">Area 3 (optional)</label>
+        <input id="compare-area-3" list="karachi-areas" value="" placeholder="Optional third area">
+      </div>
+      <div class="compare-field compare-type-field">
+        <label>Property type</label>
+        <div class="type-group" role="group" aria-label="Property type">
+          <button type="button" class="type-btn" data-ctype="House" aria-pressed="true">House</button>
+          <button type="button" class="type-btn" data-ctype="Flat" aria-pressed="false">Flat</button>
+          <button type="button" class="type-btn" data-ctype="Plot" aria-pressed="false">Plot</button>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="compare-btn">Compare</button>
+    </div>
+
+    <datalist id="karachi-areas">
+      {% for name in areas %}
+      <option value="{{ name }}"></option>
+      {% endfor %}
+    </datalist>
+
+    <div class="compare-presets">
+      <span class="examples-label">Quick pairs:</span>
+      <button type="button" class="chip" data-pair="DHA Phase 6|DHA Phase 8|North Nazimabad" data-ptype="House">DHA 6 vs DHA 8 vs North Nazimabad (Houses)</button>
+      <button type="button" class="chip" data-pair="Clifton|Gulshan e Iqbal|Gulistan e Jauhar" data-ptype="Flat">Clifton vs Gulshan vs Jauhar (Flats)</button>
+      <button type="button" class="chip" data-pair="Scheme 33|Bahria Town Karachi" data-ptype="Plot">Scheme 33 vs Bahria Town (Plots)</button>
+    </div>
+  </div>
+
+  <div id="compare-host" aria-live="polite" style="margin-top:16px"></div>
+  <div style="height:48px"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endblock %}

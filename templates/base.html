@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Marla — Karachi property, scored{% endblock %}</title>
-  <meta name="description" content="{% block description %}Marla scores any Karachi neighbourhood out of 10 using live Zameen listings — real asking prices, measured rental yields and true market depth.{% endblock %}">
+  <title>{% block title %}Marla | Karachi Property Index{% endblock %}</title>
+  <meta name="description" content="{% block description %}Score any Karachi neighbourhood out of 10 using live asking prices, measured rental yields, and active market depth.{% endblock %}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#d97757">
+  <meta name="theme-color" content="#1c3a5e">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Marla">
@@ -16,7 +16,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon.svg') }}">
@@ -26,17 +26,18 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="/" class="brand" aria-label="Marla — home">
+      <a href="/" class="brand" aria-label="Marla home">
         {% with size=30 %}{% include "_logo.html" %}{% endwith %}
         <span class="brand-wordmark">
           <span class="brand-name">Marla</span>
-          <span class="brand-tag">Karachi property, scored</span>
+          <span class="brand-tag">Karachi property index</span>
         </span>
       </a>
 
       <nav class="header-nav" aria-label="Main">
         <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Analyse</a>
         <a href="/rankings" class="nav-link {% if request.path == '/rankings' %}active{% endif %}">Rankings</a>
+        <a href="/compare" class="nav-link {% if request.path == '/compare' %}active{% endif %}">Compare</a>
         <a href="/about" class="nav-link {% if request.path == '/about' %}active{% endif %}">Methodology</a>
         <span class="nav-divider" aria-hidden="true"></span>
         <button type="button" class="icon-btn" id="theme-toggle"
@@ -65,14 +66,16 @@
         <span>Marla</span>
       </div>
       <p class="footer-note">
-        Aggregated from public asking prices on <strong>Zameen.com</strong>,
-        <strong>hamariweb</strong> and <strong>OLX Pakistan</strong> —
-        asking prices, not transaction records.
-        An analytical aid, not investment advice; always do your own due diligence.
+        Built from public asking listings across Karachi real-estate portals.
+        Figures reflect asking prices rather than closed sale records and are intended for market comparison, not financial advice.
       </p>
       <div class="footer-meta">
+        <a href="/rankings">Rankings</a>
+        <span aria-hidden="true">/</span>
+        <a href="/compare">Compare</a>
+        <span aria-hidden="true">/</span>
         <a href="/about">Methodology</a>
-        <span aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">/</span>
         <span>&copy; {{ current_year }}</span>
       </div>
     </div>
@@ -113,7 +116,6 @@
         });
       }
 
-      // Lift the header once the page scrolls, so it reads as a layer.
       var header = document.querySelector('.site-header');
       if (header) {
         var onScroll = function () {

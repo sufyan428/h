@@ -70,9 +70,9 @@
     var svg = svgRoot(W, H);
     svg.setAttribute('aria-label', 'Radar chart of the four score dimensions');
 
-    var line = cssVar('--border', '#e6e3d9');
-    var accent = cssVar('--accent', '#d97757');
-    var muted = cssVar('--muted', '#78756e');
+    var line = cssVar('--border', '#e2ddd3');
+    var accent = cssVar('--accent', '#1c3a5e');
+    var muted = cssVar('--muted', '#666e7a');
     var n = data.length;
 
     function point(index, radius) {
@@ -216,9 +216,9 @@
     var svg = svgRoot(W, H);
     svg.setAttribute('aria-label', 'Distribution of asking prices');
 
-    var accent = cssVar('--accent', '#d97757');
-    var mutedColor = cssVar('--muted', '#78756e');
-    var line = cssVar('--border', '#e6e3d9');
+    var accent = cssVar('--accent', '#1c3a5e');
+    var mutedColor = cssVar('--muted', '#666e7a');
+    var line = cssVar('--border', '#e2ddd3');
 
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
@@ -292,9 +292,9 @@
     var svg = svgRoot(W, H);
     svg.setAttribute('aria-label', 'Monthly average asking price trend');
 
-    var accent = cssVar('--accent', '#d97757');
-    var mutedColor = cssVar('--muted', '#78756e');
-    var line = cssVar('--border', '#e6e3d9');
+    var accent = cssVar('--accent', '#1c3a5e');
+    var mutedColor = cssVar('--muted', '#666e7a');
+    var line = cssVar('--border', '#e2ddd3');
 
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
@@ -358,7 +358,7 @@
      -------------------------------------------------------- */
   function ring(container, score, color) {
     container.innerHTML = '';
-    var size = 150, stroke = 10, r = (size - stroke) / 2, c = 2 * Math.PI * r;
+    var size = 148, stroke = 10, r = (size - stroke) / 2, c = 2 * Math.PI * r;
     var svg = svgRoot(size, size);
     svg.setAttribute('width', size);
     svg.setAttribute('height', size);

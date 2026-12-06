@@ -126,6 +126,8 @@ def complete(
         models = [settings.openrouter_model]
         if settings.openrouter_fallback_model and settings.openrouter_fallback_model not in models:
             models.append(settings.openrouter_fallback_model)
+        if settings.openrouter_extract_model and settings.openrouter_extract_model not in models:
+            models.append(settings.openrouter_extract_model)
 
     request_timeout = timeout or settings.openrouter_timeout
 

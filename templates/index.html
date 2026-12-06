@@ -2,24 +2,12 @@
 
 {% block content %}
 <section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">
-      <span class="dot" aria-hidden="true"></span>
-      3 sources &middot; {{ areas | length }} Karachi areas
-    </span>
-    <h1>Know what an area is<br><em>actually</em> worth</h1>
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">Karachi residential market index ({{ areas | length }} neighbourhoods)</p>
+    <h1>Score any Karachi area from live asking data.</h1>
     <p class="hero-sub">
-      Marla merges live listings from Zameen, hamariweb and OLX, then scores any
-      Karachi neighbourhood out of 10 on real prices, measured yields and market
-      depth. Not guesswork.
+      Compare asking prices per Marla, measured rental yields, and active listing depth before making an offer.
     </p>
-
-    <ul class="hero-proof">
-      <li><strong>Three portals merged</strong>, duplicates removed</li>
-      <li><strong>Real rents</strong>, not a percentage rule of thumb</li>
-      <li><strong>True market size</strong>, not a sample count</li>
-      <li><strong>Unmeasured stays unmeasured</strong> — nothing invented</li>
-    </ul>
   </div>
 </section>
 
@@ -32,11 +20,11 @@
                stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
           </svg>
-          <label for="area-input" class="sr-only">Area or question</label>
+          <label for="area-input" class="sr-only">Karachi area or search query</label>
           <input type="text" id="area-input" autocomplete="off" spellcheck="false"
                  role="combobox" aria-expanded="false" aria-autocomplete="list"
                  aria-controls="suggestions"
-                 placeholder="Try &ldquo;DHA Phase 6&rdquo; or &ldquo;flats in Clifton under 3 crore&rdquo;">
+                 placeholder="Search DHA Phase 6, Clifton, or &ldquo;flats in Gulshan under 3 crore&rdquo;">
           <ul class="suggestions" id="suggestions" role="listbox" aria-label="Area suggestions"></ul>
         </div>
 
@@ -53,18 +41,19 @@
     </div>
 
     <div class="examples">
-      <span class="examples-label">Try:</span>
+      <span class="examples-label">Popular:</span>
       <button type="button" class="chip" data-area="DHA Phase 6" data-type="House">DHA Phase 6</button>
       <button type="button" class="chip" data-area="Clifton" data-type="Flat">Clifton flats</button>
       <button type="button" class="chip" data-area="Bahria Town Karachi" data-type="Plot">Bahria plots</button>
       <button type="button" class="chip" data-area="Gulshan e Iqbal" data-type="Flat">Gulshan flats</button>
       <button type="button" class="chip" data-area="North Nazimabad" data-type="House">North Nazimabad</button>
+      <button type="button" class="chip" data-area="Scheme 33" data-type="Plot">Scheme 33 plots</button>
     </div>
 
     <div class="loading" id="loading" role="status" aria-live="polite">
       <div class="spinner" aria-hidden="true"></div>
-      <p class="loading-text" id="loading-text">Analysing the market&hellip;</p>
-      <p class="loading-sub" id="loading-sub">Reading listings for this area.</p>
+      <p class="loading-text" id="loading-text">Analysing market data...</p>
+      <p class="loading-sub" id="loading-sub">Reading stored listings for this neighbourhood.</p>
       <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
     </div>
   </div>
@@ -73,6 +62,65 @@
 <section class="wrap">
   <div id="results" aria-live="polite"></div>
 </section>
+
+{% if top_ranked %}
+<section class="wrap snapshot-section" id="market-snapshot">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">Highest-scoring Karachi areas</h2>
+      <p class="section-sub">Updated from live portal listings. Select any neighbourhood to inspect its full breakdown.</p>
+    </div>
+    <div class="section-actions">
+      <a href="/compare" class="btn-secondary">Compare areas</a>
+      <a href="/rankings" class="btn-secondary">View all rankings</a>
+    </div>
+  </div>
+
+  <div class="snapshot-grid">
+    {% for item in top_ranked %}
+    <button type="button" class="snapshot-card" data-area="{{ item.area }}" data-type="{{ item.property_type }}">
+      <div class="snapshot-top">
+        <div>
+          <span class="snapshot-type">{{ item.property_type }}</span>
+          <h3 class="snapshot-area">{{ item.area }}</h3>
+        </div>
+        <div class="snapshot-score" style="color: {{ item.score_color }}">
+          <span class="snapshot-score-val">{{ "%.1f"|format(item.investment_score or 0) }}</span>
+          <span class="snapshot-score-den">/10</span>
+        </div>
+      </div>
+
+      <div class="snapshot-metrics">
+        <div>
+          <span class="snapshot-label">Median asking</span>
+          <span class="snapshot-val">{{ item.median_price_display }}</span>
+        </div>
+        <div>
+          <span class="snapshot-label">Gross yield</span>
+          <span class="snapshot-val">
+            {% if item.rent_is_observed and item.annual_yield_pct %}
+              {{ "%.2f"|format(item.annual_yield_pct) }}% / yr
+            {% else %}
+              Capital only
+            {% endif %}
+          </span>
+        </div>
+        <div>
+          <span class="snapshot-label">Active market</span>
+          <span class="snapshot-val">
+            {% if item.market_total %}
+              {{ "{:,}".format(item.market_total) }}
+            {% else %}
+              {{ item.listing_count }} sampled
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}
 
 {% block scripts %}

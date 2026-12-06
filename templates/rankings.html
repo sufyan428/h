@@ -1,29 +1,24 @@
 {% extends "base.html" %}
 
-{% block title %}Area rankings — Marla{% endblock %}
-{% block description %}Every Karachi area Marla has analysed, ranked by investment score, rental yield, price and market depth.{% endblock %}
+{% block title %}Rankings | Marla{% endblock %}
+{% block description %}Karachi neighbourhoods ranked by investment score, gross rental yield, median asking price, and active market depth.{% endblock %}
 
 {% block content %}
-<section class="hero" style="padding-bottom:24px">
-  <div class="wrap">
-    <span class="eyebrow">
-      <span class="dot" aria-hidden="true"></span>
-      Ranked from measured data
-    </span>
-    <h1>Which area, not<br><em>which listing</em></h1>
+<section class="hero hero-compact">
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">Karachi leaderboard</p>
+    <h1>Neighbourhood rankings</h1>
     <p class="hero-sub">
-      Property portals show you listings inside an area you have already picked.
-      This ranks the areas themselves — by score, by measured yield, by how deep
-      the market actually is.
+      Compare analysed Karachi areas by composite score, measured gross rental yield, median asking price, or total listings on the market.
     </p>
   </div>
 </section>
 
 <section class="wrap">
-  <div class="card" style="margin-bottom:16px">
+  <div class="card rank-bar">
     <div class="rank-controls">
       <div class="control-group" role="group" aria-label="Property type">
-        <span class="control-label">Type</span>
+        <span class="control-label">Property type</span>
         <div class="type-group">
           <button type="button" class="type-btn" data-filter="" aria-pressed="true">All</button>
           <button type="button" class="type-btn" data-filter="House" aria-pressed="false">House</button>
@@ -33,12 +28,12 @@
       </div>
 
       <div class="control-group">
-        <span class="control-label">Rank by</span>
+        <span class="control-label">Sort by</span>
         <div class="type-group">
           <button type="button" class="type-btn" data-sort="score" aria-pressed="true">Score</button>
           <button type="button" class="type-btn" data-sort="yield" aria-pressed="false">Yield</button>
-          <button type="button" class="type-btn" data-sort="price" aria-pressed="false">Cheapest</button>
-          <button type="button" class="type-btn" data-sort="listings" aria-pressed="false">Market size</button>
+          <button type="button" class="type-btn" data-sort="price" aria-pressed="false">Lowest price</button>
+          <button type="button" class="type-btn" data-sort="listings" aria-pressed="false">Market depth</button>
         </div>
       </div>
     </div>
@@ -47,7 +42,7 @@
   <div id="rankings-host" aria-live="polite">
     <div class="card state-card">
       <div class="spinner" aria-hidden="true"></div>
-      <p class="state-msg" style="margin-top:12px">Loading rankings&hellip;</p>
+      <p class="state-msg" style="margin-top:12px">Loading rankings...</p>
     </div>
   </div>
 

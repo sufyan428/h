@@ -144,8 +144,7 @@ def growth_score(price_history: list[dict]) -> tuple[SubScore, float]:
         return (
             SubScore(
                 "growth", "Price Growth", 5.0, WEIGHTS["growth"],
-                "Not enough price history yet — this area needs a few monthly "
-                "snapshots before a trend can be measured. Scored neutral.",
+                "Not enough price history yet. Needs at least two monthly snapshots to measure a trend. Scored neutral.",
                 is_estimated=True,
             ),
             0.0,
@@ -195,8 +194,7 @@ def yield_score(
     if property_type == "Plot":
         return SubScore(
             "yield", "Rental Yield", 5.0, WEIGHTS["yield"],
-            "Plots generate no rental income — this is a capital-appreciation "
-            "play, so yield is scored neutral rather than zero.",
+            "Plots generate no rental income. Scored neutral rather than zero because returns come from capital growth.",
             is_estimated=True,
         )
 

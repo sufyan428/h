@@ -1,5 +1,5 @@
 /* ============================================================
-   rankings.js — area leaderboard
+   rankings.js: area leaderboard
    ============================================================ */
 
 (function () {
@@ -61,12 +61,10 @@
         '<div class="card state-card">' +
           '<div class="state-title">No areas analysed yet</div>' +
           '<p class="state-msg">' +
-            'Rankings build up as areas get analysed. Search a few areas and ' +
-            'they will appear here automatically.' +
+            'Rankings build up as areas get analysed. Search a few neighbourhoods and they will appear here automatically.' +
           '</p>' +
           '<div class="state-actions">' +
-            '<a href="/" class="btn-primary" style="color:#fff;text-decoration:none">' +
-              'Analyse an area</a>' +
+            '<a href="/" class="btn-primary" style="text-decoration:none">Analyse an area</a>' +
           '</div>' +
         '</div>';
       return;
@@ -74,11 +72,11 @@
 
     var rows = data.results.map(function (row, index) {
       var score = row.investment_score;
-      var color = row.score_color || '#78756e';
+      var color = row.score_color || '#666e7a';
       var yieldCell = row.rent_is_observed && row.annual_yield_pct
         ? '<strong>' + row.annual_yield_pct.toFixed(2) + '%</strong>' +
           '<span class="cell-sub">' + escapeHtml(row.monthly_rent_display || '') + '</span>'
-        : '<span class="cell-muted">not measured</span>';
+        : '<span class="cell-muted">Not measured</span>';
 
       var depth = row.market_total
         ? row.market_total.toLocaleString() + '<span class="cell-sub">on market</span>'
@@ -93,14 +91,14 @@
         '</td>' +
         '<td>' +
           '<span class="rank-score" style="color:' + color + '">' +
-            (score !== null ? score.toFixed(1) : '—') +
+            (score !== null ? score.toFixed(1) : 'N/A') +
           '</span>' +
           '<span class="cell-sub">' + escapeHtml(row.score_label || '') + '</span>' +
         '</td>' +
         '<td>' + yieldCell + '</td>' +
         '<td>' +
-          '<strong>' + escapeHtml(row.median_price_display || '—') + '</strong>' +
-          '<span class="cell-sub">' + escapeHtml(row.price_per_marla_display || '') +
+          '<strong>' + escapeHtml(row.median_price_display || 'N/A') + '</strong>' +
+          '<span class="cell-sub">' + escapeHtml(row.price_per_marla_display || 'N/A') +
           ' / Marla</span>' +
         '</td>' +
         '<td>' + depth + '</td>' +
@@ -122,8 +120,7 @@
         '</div>' +
       '</div>' +
       '<p class="rank-note">' +
-        data.count + ' area' + (data.count === 1 ? '' : 's') + ' analysed so far. ' +
-        'Areas join the ranking the first time they are searched. Click a row to open its full analysis.' +
+        data.count + ' area' + (data.count === 1 ? '' : 's') + ' analysed. Select any row to inspect its full breakdown.' +
       '</p>';
 
     host.querySelectorAll('tbody tr').forEach(function (tr) {

@@ -166,8 +166,9 @@ Everything is optional; sensible defaults are in `.env.example`.
 | `SCRAPE_MAX_PAGES` | `3` | Pages per source (25 listings/page) |
 | `DATA_MAX_AGE_HOURS` | `24` | Age that triggers a background refresh |
 | `OPENROUTER_API_KEY` | — | Enables the AI layer |
-| `OPENROUTER_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b:free` | Analyst / NL search |
-| `OPENROUTER_EXTRACT_MODEL` | `nvidia/nemotron-nano-9b-v2:free` | Bulk listing extraction |
+| `OPENROUTER_MODEL` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | Analyst / NL search |
+| `OPENROUTER_FALLBACK_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b:free` | Fallback analyst model |
+| `OPENROUTER_EXTRACT_MODEL` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | Bulk listing extraction |
 | `RATE_LIMIT_PER_MINUTE` | `30` | Per IP, per endpoint |
 
 ### Using Supabase

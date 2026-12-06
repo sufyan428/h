@@ -74,18 +74,18 @@ def build_explanation(
 
     # --- Each sub-score's own evidence ---
     for sub in result.sub_scores:
-        points.append(f"{sub.label} {sub.score:.1f}/10 — {sub.detail}")
+        points.append(f"{sub.label} ({sub.score:.1f}/10): {sub.detail}")
 
     # --- Market depth ---
     if market_total:
         if market_total >= 300:
-            depth = "a deep, liquid market — easy to buy into and to exit"
+            depth = "a deep, liquid market that is easy to enter and exit"
         elif market_total >= 80:
             depth = "reasonable liquidity"
         elif market_total >= 25:
-            depth = "a thin market — expect longer selling times"
+            depth = "a thin market with longer expected selling times"
         else:
-            depth = "a very thin market — pricing is hard to verify and exit may be slow"
+            depth = "a very thin market where pricing is harder to verify and exit may be slow"
         points.append(f"{market_total:,} listings are on the market here, indicating {depth}.")
 
     # --- Price spread as a negotiation signal ---
@@ -94,8 +94,8 @@ def build_explanation(
         if spread >= 6:
             points.append(
                 f"Asking prices range from {metrics.format_price_display(stats['min_price'])} to "
-                f"{metrics.format_price_display(stats['max_price'])} — a {spread:.0f}x spread, so "
-                "compare plot size and condition carefully before reading anything into the average."
+                f"{metrics.format_price_display(stats['max_price'])} (a {spread:.0f}x spread), so "
+                "compare plot size and condition carefully before relying on the average."
             )
 
     # --- Confidence caveat ---
@@ -128,8 +128,8 @@ def build_explanation(
 def _verdict(score: float, label: str) -> str:
     if score >= 8.0:
         return (
-            f"Overall {score}/10 ({label}): strong across growth, yield and liquidity — "
-            "a well-rounded position for most buyers."
+            f"Overall {score}/10 ({label}): strong across growth, yield, and liquidity. "
+            "A well-rounded position for most buyers."
         )
     if score >= 7.0:
         return (
@@ -138,8 +138,8 @@ def _verdict(score: float, label: str) -> str:
         )
     if score >= 5.5:
         return (
-            f"Overall {score}/10 ({label}): a balanced risk/reward profile — reasonable, "
-            "but not a standout versus stronger Karachi areas."
+            f"Overall {score}/10 ({label}): balanced risk and return. Reasonable, "
+            "though not a standout versus higher-scoring Karachi areas."
         )
     if score >= 4.0:
         return (

@@ -333,7 +333,7 @@ def _score(
 
         # Growth & activity
         "growth_pct": growth_pct,
-        "growth_pct_display": f"{growth_pct:+.1f}%" if growth_pct else "N/A",
+        "growth_pct_display": f"{growth_pct:+.1f}%" if len(price_history) >= 2 else "N/A",
         "listing_count": stats["listing_count"],
         "market_total": market_total,
         "price_history_points": len(price_history),

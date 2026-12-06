@@ -1,5 +1,5 @@
 /* ============================================================
-   app.js — search, rendering and progressive AI enhancement
+   app.js: search, market rendering, and progressive brief
    ============================================================ */
 
 (function () {
@@ -17,6 +17,7 @@
   var loadingText = document.getElementById('loading-text');
   var loadingSub = document.getElementById('loading-sub');
   var resultsEl = document.getElementById('results');
+  var snapshotEl = document.getElementById('market-snapshot');
 
   var selectedType = 'House';
   var activeIndex = -1;
@@ -44,13 +45,15 @@
   }
 
   function looksLikeQuestion(text) {
-    // Anything with a budget, a filter word or several words that is not an
-    // exact area name is routed through natural-language parsing.
     if (/\b(under|below|above|over|cheap|best|budget|bed|bedroom|crore|lakh|rs|pkr)\b/i.test(text)) {
       return true;
     }
     var exact = boot.areas.some(function (a) { return a.toLowerCase() === text.toLowerCase(); });
     return !exact && text.split(/\s+/).length >= 4;
+  }
+
+  function hideSnapshot() {
+    if (snapshotEl) snapshotEl.classList.add('hidden');
   }
 
   /* --------------------------------------------------------
@@ -147,13 +150,13 @@
   });
 
   /* --------------------------------------------------------
-     Type selector and examples
+     Type selector, chips, and snapshot cards
      -------------------------------------------------------- */
 
-  document.querySelectorAll('.type-btn').forEach(function (btn) {
+  document.querySelectorAll('.type-btn[data-type]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       selectedType = btn.dataset.type;
-      document.querySelectorAll('.type-btn').forEach(function (other) {
+      document.querySelectorAll('.type-btn[data-type]').forEach(function (other) {
         other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
       });
       if (areaInput.value.trim()) runSearch();
@@ -163,16 +166,17 @@
   function setType(type) {
     if (!type) return;
     selectedType = type;
-    document.querySelectorAll('.type-btn').forEach(function (btn) {
+    document.querySelectorAll('.type-btn[data-type]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.dataset.type === type ? 'true' : 'false');
     });
   }
 
-  document.querySelectorAll('.chip[data-area]').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      areaInput.value = chip.dataset.area;
-      setType(chip.dataset.type);
+  document.querySelectorAll('[data-area][data-type]').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      areaInput.value = trigger.dataset.area;
+      setType(trigger.dataset.type);
       runSearch();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
 
@@ -183,17 +187,18 @@
      -------------------------------------------------------- */
 
   var LOADING_STAGES = [
-    [0,     'Analysing the market…',        'Checking stored listings for this area.'],
-    [2500,  'Fetching live listings…',      'Reading sale listings from Zameen.'],
-    [9000,  'Collecting rental data…',      'Measuring real rents to compute yield.'],
-    [16000, 'Still working…',               'First analysis of an area takes longer; results are cached afterwards.']
+    [0,     'Analysing market data...',        'Checking stored listings for this neighbourhood.'],
+    [2500,  'Fetching live listings...',       'Reading active sale listings from Zameen.'],
+    [9000,  'Collecting rental listings...',   'Measuring real rents to compute gross yield.'],
+    [16000, 'Still working...',                'First analysis of a new area takes longer; repeat searches load from cache.']
   ];
 
   function startLoading() {
+    hideSnapshot();
     loadingEl.classList.add('show');
     resultsEl.innerHTML = '';
     searchBtn.disabled = true;
-    searchBtn.textContent = 'Analysing…';
+    searchBtn.textContent = 'Analysing...';
 
     clearLoadingTimers();
     LOADING_STAGES.forEach(function (stage) {
@@ -237,10 +242,9 @@
     var type = overrideType || selectedType;
 
     try {
-      // Natural-language route: resolve the phrase into an area + type first.
       if (overrideArea === undefined && looksLikeQuestion(raw)) {
-        loadingText.textContent = 'Understanding your question…';
-        loadingSub.textContent = 'Working out the area and property type.';
+        loadingText.textContent = 'Parsing your query...';
+        loadingSub.textContent = 'Identifying the Karachi neighbourhood and property type.';
 
         var nlRes = await fetch('/api/nl-search', {
           method: 'POST',
@@ -252,7 +256,7 @@
 
         if (!nlData.understood) {
           stopLoading();
-          renderNotUnderstood(nlData, raw);
+          renderNotUnderstood(nlData);
           return;
         }
 
@@ -329,9 +333,9 @@
       data.message || ('No Karachi area matching "' + area + '" was found.'), actions);
   }
 
-  function renderNotUnderstood(data, raw) {
+  function renderNotUnderstood(data) {
     renderState('warn', 'Could not read that query',
-      data.message || 'Try naming a Karachi area.',
+      data.message || 'Try naming a Karachi neighbourhood.',
       '<button type="button" class="btn-secondary" data-goto="DHA Phase 6">Try DHA Phase 6</button>');
   }
 
@@ -365,20 +369,26 @@
     var plot = data.property_type === 'Plot';
 
     var yieldTile = plot
-      ? tile('Plot investment', 'Capital growth', 'Plots earn no rent — returns come from appreciation only.')
+      ? tile('Plot investment', 'Capital growth', 'Plots generate no rent. Returns come from capital appreciation.')
       : (data.rent_is_observed
         ? tile('Rental yield', data.annual_yield_pct + '% / year',
             'Median rent ' + escapeHtml(data.monthly_rent_display) + ' from ' +
             data.rent_listing_count + ' live rental listing' + (data.rent_listing_count === 1 ? '' : 's'))
         : tile('Rental yield', 'Not measured',
-            'No rental listings found for this area and type.', true));
+            'No rental listings found for this area and property type.', true));
+
+    var growthDisplay = data.growth_pct_display && data.growth_pct_display !== 'N/A'
+      ? data.growth_pct_display
+      : (data.price_history_points >= 2 ? '+0.0%' : 'Building');
 
     var growthTile = data.price_history_points >= 2
-      ? tile('3-year growth', escapeHtml(data.growth_pct_display), 'Normalised from monthly snapshots.')
+      ? tile('3-year growth', escapeHtml(growthDisplay), 'Normalised from ' + data.price_history_points + ' monthly snapshots.')
       : tile('3-year growth', 'Building', 'Price history accumulates each month this area is analysed.', true);
 
+    var compareUrl = '/compare?a1=' + encodeURIComponent(data.area) +
+      '&type=' + encodeURIComponent(data.property_type);
+
     resultsEl.innerHTML =
-      // --- Score hero ---
       '<div class="card score-hero animate-in">' +
         '<div>' +
           '<div class="score-meta-top">' +
@@ -388,6 +398,10 @@
           '</div>' +
           '<h2 class="score-area-name">' + escapeHtml(data.area) + '</h2>' +
           '<p class="score-verdict">' + escapeHtml(data.explanation_points[0] || '') + '</p>' +
+          '<div class="score-actions">' +
+            '<a href="' + compareUrl + '" class="btn-secondary">Compare with another area</a>' +
+            '<a href="/rankings" class="btn-secondary">See rankings</a>' +
+          '</div>' +
         '</div>' +
         '<div class="score-ring-wrap">' +
           '<div class="score-ring">' +
@@ -401,29 +415,25 @@
         '</div>' +
       '</div>' +
 
-      // --- Stat tiles ---
       '<div class="grid grid-4 animate-in">' +
         tile('Median asking price', escapeHtml(data.median_price_display),
-             'Range ' + escapeHtml(data.min_price_display) + ' – ' + escapeHtml(data.max_price_display)) +
+             'Range ' + escapeHtml(data.min_price_display) + ' to ' + escapeHtml(data.max_price_display)) +
         tile('Price per Marla', escapeHtml(data.price_per_marla_display),
-             'Median across listings with a stated size.') +
+             'Median across listings with a stated plot or unit size.') +
         yieldTile +
         growthTile +
       '</div>' +
 
-      // --- AI slot ---
-      (boot.aiEnabled && data.ai_available ? aiSkeleton() : '') +
+      (boot.aiEnabled && data.ai_available ? briefSkeleton() : '') +
 
-      // --- Breakdown ---
       '<div class="card animate-in">' +
         '<div class="card-head">' +
-          '<h3 class="card-title">How this score was built</h3>' +
+          '<h3 class="card-title">Score breakdown</h3>' +
           '<span class="card-note">Weighted across four measures</span>' +
         '</div>' +
         '<div id="breakdown-list"></div>' +
       '</div>' +
 
-      // --- Charts ---
       '<div class="grid grid-2 animate-in">' +
         '<div class="card">' +
           '<div class="card-head"><h3 class="card-title">Score profile</h3></div>' +
@@ -446,9 +456,8 @@
         '</div>' +
       '</div>' +
 
-      // --- Reasons ---
       '<div class="card animate-in">' +
-        '<div class="card-head"><h3 class="card-title">Full analysis</h3></div>' +
+        '<div class="card-head"><h3 class="card-title">Detailed notes</h3></div>' +
         '<ul class="reasons">' +
           data.explanation_points.map(function (p) {
             return '<li>' + escapeHtml(p) + '</li>';
@@ -456,10 +465,8 @@
         '</ul>' +
       '</div>' +
 
-      // --- Provenance ---
       provenance(data);
 
-    // Charts and animated bars.
     Charts.ring(document.getElementById('score-ring-target'), data.investment_score, color);
     renderBreakdown(data.breakdown);
     Charts.radar(document.getElementById('chart-radar'), data.chart_data.radar);
@@ -470,7 +477,7 @@
     bindProvenanceButtons(data);
 
     if (boot.aiEnabled && data.ai_available) {
-      loadAiAnalysis(data.area, data.property_type);
+      loadMarketBrief(data.area, data.property_type);
     }
   }
 
@@ -491,7 +498,7 @@
         '<div class="breakdown-top">' +
           '<div class="breakdown-name">' + escapeHtml(item.label) +
             '<span class="breakdown-weight">' + item.weight + '%</span>' +
-            (item.is_estimated ? '<span class="tag-estimated">not measured</span>' : '') +
+            (item.is_estimated ? '<span class="tag-estimated">neutral</span>' : '') +
           '</div>' +
           '<div class="breakdown-score" style="color:' + color + '">' + item.score.toFixed(1) + '</div>' +
         '</div>' +
@@ -508,11 +515,9 @@
     });
   }
 
-  var SOURCE_LABEL = { zameen: 'Zameen.com', olx: 'OLX Pakistan' };
+  var SOURCE_LABEL = { zameen: 'Zameen.com', hamariweb: 'Hamariweb', olx: 'OLX Pakistan' };
 
   function provenance(data) {
-    // Show what each feed actually contributed, so provenance is
-    // verifiable on screen rather than an unbacked claim.
     var feeds = (data.source_breakdown || []).map(function (feed) {
       var label = SOURCE_LABEL[feed.source] || feed.source;
       var parts = [];
@@ -521,11 +526,10 @@
       return '<span class="prov-item">' +
         '<span class="dot-ok"></span>' +
         '<strong>' + escapeHtml(label) + '</strong> ' +
-        escapeHtml(parts.join(' · ') || 'no listings') +
+        escapeHtml(parts.join(', ') || 'no listings') +
       '</span>';
     }).join('');
 
-    // Sources that were queried but returned nothing still get reported.
     var silent = Object.keys(data.sources || {}).filter(function (name) {
       var contributed = (data.source_breakdown || []).some(function (f) {
         return f.source === name && f.total > 0;
@@ -558,7 +562,7 @@
     if (!btn) return;
     btn.addEventListener('click', async function () {
       btn.disabled = true;
-      btn.textContent = 'Queuing…';
+      btn.textContent = 'Queuing...';
       try {
         var res = await fetch('/api/refresh', {
           method: 'POST',
@@ -566,7 +570,7 @@
           body: JSON.stringify({ area: data.area, property_type: data.property_type })
         });
         var body = await res.json();
-        btn.textContent = body.queued ? 'Refreshing in background…' : 'Already refreshing…';
+        btn.textContent = body.queued ? 'Refreshing in background...' : 'Already refreshing...';
       } catch (e) {
         btn.textContent = 'Refresh failed';
         btn.disabled = false;
@@ -575,19 +579,21 @@
   }
 
   /* --------------------------------------------------------
-     AI analyst — progressive enhancement
+     Market brief (progressive enhancement, clean editorial card)
      -------------------------------------------------------- */
 
-  function aiSkeleton() {
-    return '<div class="card ai-card animate-in" id="ai-card">' +
-      '<div class="ai-head">' +
-        '<span class="ai-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+  function briefSkeleton() {
+    return '<div class="card brief-card animate-in" id="brief-card">' +
+      '<div class="brief-head">' +
+        '<span class="brief-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
         'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg></span>' +
-        '<span class="ai-title">AI analyst read</span>' +
-        '<span class="ai-model" id="ai-model">thinking…</span>' +
+        '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
+        '<polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/>' +
+        '<line x1="8" y1="17" x2="13" y2="17"/></svg></span>' +
+        '<span class="brief-title">Market brief</span>' +
+        '<span class="brief-meta" id="brief-meta">Preparing summary...</span>' +
       '</div>' +
-      '<div id="ai-body">' +
+      '<div id="brief-body">' +
         '<div class="skeleton skeleton-line" style="width:88%"></div>' +
         '<div class="skeleton skeleton-line" style="width:74%"></div>' +
         '<div class="skeleton skeleton-line" style="width:56%"></div>' +
@@ -595,8 +601,8 @@
     '</div>';
   }
 
-  async function loadAiAnalysis(area, propertyType) {
-    var card = document.getElementById('ai-card');
+  async function loadMarketBrief(area, propertyType) {
+    var card = document.getElementById('brief-card');
     if (!card) return;
 
     try {
@@ -613,25 +619,26 @@
       }
 
       var a = data.analysis;
-      document.getElementById('ai-model').textContent = a.model.replace(':free', '');
-      document.getElementById('ai-body').innerHTML =
-        '<p class="ai-verdict">' + escapeHtml(a.verdict) + '</p>' +
-        (a.suits ? '<p class="ai-suits">' + escapeHtml(a.suits) + '</p>' : '') +
-        '<div class="ai-cols">' +
+      var meta = document.getElementById('brief-meta');
+      if (meta) meta.textContent = 'From measured figures';
+      document.getElementById('brief-body').innerHTML =
+        '<p class="brief-verdict">' + escapeHtml(a.verdict) + '</p>' +
+        (a.suits ? '<p class="brief-suits">' + escapeHtml(a.suits) + '</p>' : '') +
+        '<div class="brief-cols">' +
           '<div>' +
-            '<div class="ai-col-title pos">Strengths</div>' +
-            '<ul class="ai-list">' + (a.strengths || []).map(function (s) {
+            '<div class="brief-col-title pos">Strengths</div>' +
+            '<ul class="brief-list">' + (a.strengths || []).map(function (s) {
               return '<li>' + escapeHtml(s) + '</li>';
             }).join('') + '</ul>' +
           '</div>' +
           '<div>' +
-            '<div class="ai-col-title neg">Risks</div>' +
-            '<ul class="ai-list">' + (a.risks || []).map(function (s) {
+            '<div class="brief-col-title neg">Risks</div>' +
+            '<ul class="brief-list">' + (a.risks || []).map(function (s) {
               return '<li>' + escapeHtml(s) + '</li>';
             }).join('') + '</ul>' +
           '</div>' +
         '</div>' +
-        (a.watch ? '<div class="ai-watch"><strong>Check first:</strong> ' +
+        (a.watch ? '<div class="brief-watch"><strong>Verify before buying:</strong> ' +
           escapeHtml(a.watch) + '</div>' : '');
     } catch (e) {
       card.remove();

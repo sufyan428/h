@@ -27,7 +27,7 @@ Rules you must follow:
 prices, yields, growth rates, or area facts that are not given to you.
 - If a metric is marked as unmeasured or neutral, say so plainly instead of \
 guessing at it.
-- Be concrete and direct. No hedging filler, no marketing language, no emoji.
+- Be concrete and direct. No hedging filler, no marketing language, no emoji, no em-dashes.
 - Write in plain British English. Short sentences.
 - You are describing asking prices from listings, not transaction prices. \
 Do not claim to know what properties actually sold for.
@@ -83,7 +83,7 @@ def build_prompt(result: dict) -> str:
     for item in result.get("breakdown", []):
         flag = " [neutral placeholder, not measured]" if item.get("is_estimated") else ""
         lines.append(
-            f"- {item['label']}: {item['score']}/10 at {item['weight']}% weight{flag} — {item['detail']}"
+            f"- {item['label']}: {item['score']}/10 at {item['weight']}% weight{flag}: {item['detail']}"
         )
 
     return "\n".join(lines)
@@ -113,21 +113,29 @@ def analyse(result: dict) -> dict | None:
     if not verdict:
         return None
 
+    def _clean(text: str, limit: int = 400) -> str:
+        return (
+            str(text or "")
+            .replace("\u2014", ", ")
+            .replace("\u2013", " to ")
+            .strip()[:limit]
+        )
+
     def _string_list(value, limit: int = 4) -> list[str]:
         if isinstance(value, str):
             value = [value]
         if not isinstance(value, list):
             return []
-        cleaned = [str(v).strip() for v in value if str(v).strip()]
+        cleaned = [_clean(v, 180) for v in value if _clean(v, 180)]
         return cleaned[:limit]
 
     from config import settings
 
     return {
-        "verdict": verdict[:400],
-        "suits": str(parsed.get("suits") or "").strip()[:400],
+        "verdict": _clean(verdict),
+        "suits": _clean(parsed.get("suits")),
         "strengths": _string_list(parsed.get("strengths")),
         "risks": _string_list(parsed.get("risks")),
-        "watch": str(parsed.get("watch") or "").strip()[:400],
+        "watch": _clean(parsed.get("watch")),
         "model": settings.openrouter_model,
     }

@@ -1,78 +1,52 @@
 {% extends "base.html" %}
 
-{% block title %}Methodology — Marla{% endblock %}
-{% block description %}How Marla scores a Karachi neighbourhood: four weighted measures built from live Zameen asking prices and real rental listings.{% endblock %}
+{% block title %}Methodology | Marla{% endblock %}
+{% block description %}How Marla scores a Karachi neighbourhood using four weighted measures built from live asking prices and rental listings.{% endblock %}
 
 {% block content %}
 <div class="wrap">
   <article class="prose">
+    <p class="hero-kicker">Scoring model</p>
     <h1>Methodology</h1>
     <p class="lead">
-      What Marla measures, where the numbers come from, and what it
-      deliberately does not claim to know.
+      How Marla calculates each Karachi neighbourhood score, where listing data comes from, and how missing metrics are handled.
     </p>
 
-    <h2>The score</h2>
+    <h2>Composite score</h2>
     <p>
-      Every area and property type gets a score from 1 to 10, built from four
-      weighted measures. Each is scored 0–10 on its own before weighting:
+      Every neighbourhood and property type receives a score from 1 to 10 built from four weighted sub-scores, each graded 0 to 10:
     </p>
 
     <div class="formula">
-      Score&nbsp;=&nbsp;Price Growth&nbsp;<span class="w">&times;&nbsp;{{ (weights.growth * 100) | int }}%</span><br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;Rental Yield&nbsp;<span class="w">&times;&nbsp;{{ (weights['yield'] * 100) | int }}%</span><br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;Market Demand&nbsp;<span class="w">&times;&nbsp;{{ (weights.demand * 100) | int }}%</span><br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;Market Stability&nbsp;<span class="w">&times;&nbsp;{{ (weights.stability * 100) | int }}%</span>
+      Score = Price Growth <span class="w">&times; {{ (weights.growth * 100) | int }}%</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Rental Yield <span class="w">&times; {{ (weights['yield'] * 100) | int }}%</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Market Demand <span class="w">&times; {{ (weights.demand * 100) | int }}%</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Market Stability <span class="w">&times; {{ (weights.stability * 100) | int }}%</span>
     </div>
 
-    <h3>Price Growth &mdash; {{ (weights.growth * 100) | int }}%</h3>
+    <h3>Price Growth ({{ (weights.growth * 100) | int }}%)</h3>
     <p>
-      Change in the average asking price over the available history, normalised
-      to a three-year figure so areas with different amounts of history compare
-      fairly. A monthly snapshot is written every time an area is analysed, so
-      this measure gets stronger over time. With fewer than two snapshots it
-      scores a neutral 5.0 and is labelled <em>not measured</em> rather than
-      guessed at. Windows shorter than six months are capped, so two months of
-      data cannot imply a 400% three-year trend.
+      Measures the change in average asking price across stored monthly snapshots, normalised to a three-year rate so areas with different history lengths compare on the same scale. When fewer than two monthly snapshots exist, this axis is scored at a neutral 5.0 and marked as building rather than guessed. Windows shorter than six months are capped to prevent short-term noise from distorting the score.
     </p>
 
-    <h3>Rental Yield &mdash; {{ (weights['yield'] * 100) | int }}%</h3>
+    <h3>Rental Yield ({{ (weights['yield'] * 100) | int }}%)</h3>
     <p>
-      Gross annual yield, computed from <strong>actual rental listings</strong>
-      scraped alongside the sale listings. Rent per Marla is compared against
-      price per Marla, so a small rental is not measured against a large sale.
-      Where fewer than five rentals exist the score is pulled toward neutral,
-      because a yield from three data points is noise.
-    </p>
-    <div class="callout">
-      <strong>Why this replaced an assumption.</strong> An earlier version of this
-      project estimated rent as a fixed 0.5&ndash;0.7% of the sale price each
-      month. A constant carries no information &mdash; it cannot tell one area
-      from another. It was also wrong: measured DHA Phase 6 yields land near
-      4.3% a year, where the assumption implied 6&ndash;8.4%.
-    </div>
-
-    <h3>Market Demand &mdash; {{ (weights.demand * 100) | int }}%</h3>
-    <p>
-      Liquidity, measured from the total number of listings in that market as
-      reported by the source site &mdash; not the number this app happened to
-      download. Deep markets are easier to both enter and exit, and give a far
-      more reliable read on price.
+      Gross annual yield calculated directly from live rental listings for the same area and property type. Rent per Marla is compared against asking price per Marla so differently sized units remain comparable. Plots earn no rent and are scored neutral on this axis instead of zero. When fewer than five rental listings are observed, the score is dampened toward neutral.
     </p>
 
-    <h3>Market Stability &mdash; {{ (weights.stability * 100) | int }}%</h3>
+    <h3>Market Demand ({{ (weights.demand * 100) | int }}%)</h3>
     <p>
-      How predictable pricing is, from the dispersion of current asking prices
-      and the month-to-month volatility of the price history. A tight spread
-      means comparable properties are priced consistently, which makes any
-      individual valuation more trustworthy.
+      Measures market liquidity from the total active inventory reported on the listing portal rather than only the downloaded sample size. Larger active markets offer more reliable price discovery and smoother entry and exit.
     </p>
 
-    <h2>Confidence</h2>
+    <h3>Market Stability ({{ (weights.stability * 100) | int }}%)</h3>
     <p>
-      A score built on four listings is not the same as one built on eighty.
-      Sample size is reported alongside every result, and thin samples are
-      shrunk toward neutral so a three-listing area cannot present a confident 9.1.
+      Measures pricing consistency from the dispersion of current asking prices (coefficient of variation) combined with month-to-month volatility once three or more monthly snapshots are available.
+    </p>
+
+    <h2>Sample confidence</h2>
+    <p>
+      Sample size is displayed alongside every score, and thin samples are shrunk toward 5.0 so small neighbourhoods cannot produce extreme scores from a handful of listings.
     </p>
 
     <div class="table-scroll">
@@ -81,8 +55,8 @@
           <tr><th>Listings</th><th>Confidence</th><th>Treatment</th></tr>
         </thead>
         <tbody>
-          <tr><td>40+</td><td>High</td><td>Score used as computed</td></tr>
-          <tr><td>12&ndash;39</td><td>Medium</td><td>Score used as computed</td></tr>
+          <tr><td>40+</td><td>High</td><td>Full computed score</td></tr>
+          <tr><td>12 to 39</td><td>Medium</td><td>Full computed score</td></tr>
           <tr><td>Under 12</td><td>Low</td><td>Shrunk toward 5.0 in proportion to sample size</td></tr>
         </tbody>
       </table>
@@ -91,139 +65,60 @@
     <h2>Score bands</h2>
     <div class="table-scroll">
       <table class="data">
-        <thead><tr><th>Score</th><th>Label</th></tr></thead>
+        <thead><tr><th>Score</th><th>Rating</th></tr></thead>
         <tbody>
-          <tr><td>8.5 &ndash; 10</td><td>Excellent</td></tr>
-          <tr><td>7.0 &ndash; 8.4</td><td>Very Good</td></tr>
-          <tr><td>5.5 &ndash; 6.9</td><td>Good</td></tr>
-          <tr><td>4.0 &ndash; 5.4</td><td>Fair</td></tr>
-          <tr><td>2.5 &ndash; 3.9</td><td>Below Average</td></tr>
+          <tr><td>8.5 to 10.0</td><td>Excellent</td></tr>
+          <tr><td>7.0 to 8.4</td><td>Very Good</td></tr>
+          <tr><td>5.5 to 6.9</td><td>Good</td></tr>
+          <tr><td>4.0 to 5.4</td><td>Fair</td></tr>
+          <tr><td>2.5 to 3.9</td><td>Below Average</td></tr>
           <tr><td>Under 2.5</td><td>Poor</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Where the data comes from</h2>
+    <h2>Data sources and caching</h2>
     <p>
-      Listings are scraped from <strong>Zameen.com</strong> (Pakistan's largest
-      property portal, covering both sale and rental sections),
-      <strong>hamariweb</strong> and <strong>OLX Pakistan</strong>. Area names and
-      their internal location IDs are discovered from Zameen's own Karachi
-      index pages rather than hardcoded, so the catalogue stays current
-      &mdash; currently 572 Karachi locations.
+      Active listings are collected from Karachi real-estate portals (primarily <strong>Zameen.com</strong> for both sale and rental listings, with supplemental portal adapters merged and deduplicated). Area names and location identifiers are indexed across 572 Karachi neighbourhoods.
     </p>
     <p>
-      Results are cached and served instantly on repeat searches. Data older
-      than 24 hours triggers a background refresh, so a search never waits on
-      a slow portal unless the area has never been analysed before.
-    </p>
-    <h3>The three sources</h3>
-    <p>
-      Listings are merged from three portals and deduplicated, so a property
-      advertised on more than one site is counted once. The per-source
-      contribution is shown on every result, so the claim is checkable rather
-      than marketing.
-    </p>
-
-    <div class="table-scroll">
-      <table class="data">
-        <thead><tr><th>Portal</th><th>State</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Zameen.com</strong></td><td>Live &mdash; sale, rent and true market totals</td></tr>
-          <tr><td><strong>hamariweb</strong></td><td>Live &mdash; sale listings, filtered to the requested area</td></tr>
-          <tr><td><strong>OLX Pakistan</strong></td><td>Live &mdash; keyword feed; mixed cities and categories, so every row is gated</td></tr>
-          <tr><td>Graana</td><td>HTTP 500 on every search page</td></tr>
-          <tr><td>ilaan.com</td><td>Client-rendered; the server returns no listings</td></tr>
-          <tr><td>Zarea, aarz.pk, lamudi.pk</td><td>No working Karachi listing route</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p>
-      An earlier version of this project <em>claimed</em> OLX and Graana as
-      sources while both silently returned nothing. Naming one working source
-      and showing the state of the rest is more useful than advertising three.
-      The live state is re-checkable at any time with
-      <code>python manage.py check-sources</code>.
-    </p>
-
-    <h3>Reading a portal with no parser</h3>
-    <p>
-      Hand-written selectors are the fragile part of any scraper: one redesign
-      and they fail silently. For portals without a parser, Marla reduces the
-      page to visible text and has a language model propose the rows.
-    </p>
-    <p>
-      The model is treated as an untrusted proposer, never as a source of
-      facts. Every price and size it returns must appear <strong>verbatim</strong>
-      in the page before it is accepted, numbers are re-parsed by the same
-      deterministic code that handles Zameen, and anything outside the sanity
-      bands is dropped. A price the model invents simply will not be found in
-      the page, so it cannot survive. Its only real job is segmentation:
-      deciding which numbers belong together.
-    </p>
-    <p>
-      This extraction is slow, so it runs only during background refreshes and
-      never while you wait for a search.
+      Computed results are stored in Postgres (Supabase) and served immediately on repeat queries. Data older than 24 hours queues a background refresh so searches stay fast without blocking on upstream portals.
     </p>
 
     {% if ai_enabled %}
-    <h2>The AI layer</h2>
+    <h2>Automated market brief</h2>
     <p>
-      An open model reads the computed metrics and writes a short analyst
-      verdict. It is given <em>only</em> figures this app measured and is
-      instructed never to introduce numbers of its own &mdash; its job is
-      interpretation, not data.
-    </p>
-    <p>
-      It is strictly optional. Every score, every chart and the full
-      rule-based analysis are computed without it, and the page renders
-      completely if the model is unavailable. The model also parses
-      natural-language searches (&ldquo;flats in Clifton under 3 crore&rdquo;)
-      and labels listing condition from titles, in both cases only after a
-      deterministic parser has had first pass.
+      After the deterministic score and charts load, an optional language model summarises the measured metrics into a short brief covering buyer fit, strengths, risks, and verification steps. Every metric, chart, and explanation bullet is computed deterministically without relying on the model.
     </p>
     {% endif %}
 
-    <h2>What this does not claim</h2>
+    <h2>Important limits</h2>
     <ul>
-      <li>
-        <strong>These are asking prices, not sale prices.</strong> Pakistan has
-        no public transaction register. Sellers ask what they hope for;
-        negotiated prices are typically lower.
-      </li>
-      <li>
-        <strong>Yields are gross, not net.</strong> No deduction is made for
-        maintenance, vacancy, agent fees or tax.
-      </li>
-      <li>
-        <strong>Nothing here is investment advice.</strong> The score is a
-        starting point for comparison, not a recommendation. Verify possession
-        status, documentation and title independently.
-      </li>
+      <li><strong>Asking prices, not closed sales:</strong> Pakistan has no public residential transaction registry, so listed prices typically sit above final negotiated sale prices.</li>
+      <li><strong>Gross yield only:</strong> Rental yields do not deduct maintenance, vacancy, brokerage fees, or taxes.</li>
+      <li><strong>Independent verification required:</strong> Always confirm possession status, lease documentation, and title before committing capital.</li>
     </ul>
 
-    <h2>API</h2>
-    <p>All endpoints return JSON.</p>
+    <h2>JSON API</h2>
     <div class="table-scroll">
       <table class="data">
         <thead><tr><th>Endpoint</th><th>Method</th><th>Purpose</th></tr></thead>
         <tbody>
-          <tr><td><code>/api/search</code></td><td>POST</td><td>Full analysis for an area and type</td></tr>
-          <tr><td><code>/api/analysis</code></td><td>POST</td><td>AI analyst verdict</td></tr>
-          <tr><td><code>/api/nl-search</code></td><td>POST</td><td>Parse a natural-language query</td></tr>
-          <tr><td><code>/api/compare</code></td><td>POST</td><td>Compare 2&ndash;4 areas side by side</td></tr>
-          <tr><td><code>/api/rankings</code></td><td>GET</td><td>Every analysed area, ranked</td></tr>
-          <tr><td><code>/api/areas</code></td><td>GET</td><td>All known Karachi areas</td></tr>
-          <tr><td><code>/api/areas/search?q=</code></td><td>GET</td><td>Area autocomplete</td></tr>
-          <tr><td><code>/api/refresh</code></td><td>POST</td><td>Queue a background re-scrape</td></tr>
-          <tr><td><code>/api/health</code></td><td>GET</td><td>Storage and AI status</td></tr>
+          <tr><td><code>/api/search</code></td><td>POST</td><td>Full analysis for an area and property type</td></tr>
+          <tr><td><code>/api/analysis</code></td><td>POST</td><td>Automated market brief from measured figures</td></tr>
+          <tr><td><code>/api/nl-search</code></td><td>POST</td><td>Parse a natural-language search query</td></tr>
+          <tr><td><code>/api/compare</code></td><td>POST</td><td>Compare 2 to 4 areas side by side</td></tr>
+          <tr><td><code>/api/rankings</code></td><td>GET</td><td>Ranked leaderboard of analysed areas</td></tr>
+          <tr><td><code>/api/areas</code></td><td>GET</td><td>All indexed Karachi neighbourhoods</td></tr>
+          <tr><td><code>/api/areas/search?q=</code></td><td>GET</td><td>Autocomplete search for area names</td></tr>
+          <tr><td><code>/api/refresh</code></td><td>POST</td><td>Queue a background listing refresh</td></tr>
+          <tr><td><code>/api/health</code></td><td>GET</td><td>Storage and model health status</td></tr>
         </tbody>
       </table>
     </div>
 
     <p style="margin-top:32px">
-      <a href="/">&larr; Back to analysis</a>
+      <a href="/" class="btn-secondary">Back to analysis</a>
     </p>
   </article>
 </div>

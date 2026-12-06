@@ -1,20 +1,9 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="marla-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e06a45"/>
-      <stop offset="100%" stop-color="#c45834"/>
-    </linearGradient>
-    <linearGradient id="marla-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="100%" stop-color="#eab308"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#marla-bg)"/>
-  <rect width="60" height="60" x="2" y="2" rx="14" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
-  <path d="M32 14 L15 28 L19 28 L19 48 L45 48 L45 28 L49 28 Z" fill="#ffffff" opacity="0.95"/>
-  <rect x="27" y="34" width="10" height="14" rx="2" fill="#c45834"/>
-  <rect x="22" y="32" width="6" height="6" rx="1" fill="#c45834" opacity="0.4"/>
-  <rect x="36" y="32" width="6" height="6" rx="1" fill="#c45834" opacity="0.4"/>
-  <circle cx="46" cy="18" r="8" fill="url(#marla-gold)" stroke="#ffffff" stroke-width="1.5"/>
-  <path d="M46 13 L47.5 16.5 L51 17 L48.5 19.5 L49 23 L46 21 L43 23 L43.5 19.5 L41 17 L44.5 16.5 Z" fill="#ffffff"/>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#1C3A5E"/>
+  <g stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round">
+    <path d="M16 7.5v17"/>
+    <path d="M7.5 16h17"/>
+  </g>
+  <rect x="17.5" y="8.8" width="5.8" height="5.8" rx="1.4" fill="#D97757"/>
+  <rect x="8.7" y="17.4" width="5.8" height="5.8" rx="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
 </svg>

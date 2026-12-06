@@ -237,9 +237,43 @@ def _register_routes(app: Flask) -> None:
         except Exception as exc:  # noqa: BLE001
             logger.error("Could not load areas for homepage: %s", exc)
             areas = []
+
+        top_ranked = []
+        try:
+            import json as _json
+            rows = db.list_scores(None, limit=60)
+            for row in rows:
+                payload = row.get("payload")
+                if isinstance(payload, str):
+                    try:
+                        payload = _json.loads(payload)
+                    except ValueError:
+                        payload = {}
+                payload = payload if isinstance(payload, dict) else {}
+                top_ranked.append({
+                    "area": row.get("area"),
+                    "property_type": row.get("property_type"),
+                    "investment_score": _num(row.get("investment_score")),
+                    "score_label": payload.get("score_label") or "",
+                    "score_color": payload.get("score_color") or "#1c3a5e",
+                    "confidence": payload.get("confidence") or "",
+                    "median_price_display": payload.get("median_price_display") or "N/A",
+                    "price_per_marla_display": payload.get("price_per_marla_display") or "N/A",
+                    "annual_yield_pct": _num(payload.get("annual_yield_pct")),
+                    "rent_is_observed": bool(row.get("rent_is_observed")),
+                    "market_total": row.get("market_total"),
+                    "listing_count": row.get("listing_count") or 0,
+                })
+            top_ranked.sort(key=lambda r: (-(r["investment_score"] or 0), r["area"] or ""))
+            top_ranked = top_ranked[:6]
+        except Exception as exc:  # noqa: BLE001
+            logger.error("Could not load top ranked areas: %s", exc)
+            top_ranked = []
+
         return render_template(
             "index.html",
             areas=areas,
+            top_ranked=top_ranked,
             ai_enabled=settings.has_ai,
             current_year=datetime.now().year,
         )
@@ -248,6 +282,20 @@ def _register_routes(app: Flask) -> None:
     def rankings_page():
         return render_template(
             "rankings.html",
+            ai_enabled=settings.has_ai,
+            current_year=datetime.now().year,
+        )
+
+    @app.route("/compare")
+    def compare_page():
+        try:
+            areas = db.get_all_areas()
+        except Exception as exc:  # noqa: BLE001
+            logger.error("Could not load areas for compare page: %s", exc)
+            areas = []
+        return render_template(
+            "compare.html",
+            areas=areas,
             ai_enabled=settings.has_ai,
             current_year=datetime.now().year,
         )

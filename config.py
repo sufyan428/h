@@ -55,6 +55,17 @@ def _str(name: str, default: str = "") -> str:
     return (os.getenv(name) or default).strip()
 
 
+RETIRED_MODEL_REPLACEMENTS = {
+    "openai/gpt-oss-20b:free": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-nano-9b-v2:free": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+}
+
+
+def _model(name: str, default: str) -> str:
+    value = _str(name, default)
+    return RETIRED_MODEL_REPLACEMENTS.get(value, value)
+
+
 class ConfigError(RuntimeError):
     """Raised when the environment is missing something the app cannot run without."""
 
@@ -94,17 +105,21 @@ class Settings:
     # --- AI (OpenRouter) ---
     openrouter_key: str = field(default_factory=lambda: _str("OPENROUTER_API_KEY"))
     openrouter_model: str = field(
-        default_factory=lambda: _str("OPENROUTER_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free")
+        default_factory=lambda: _model(
+            "OPENROUTER_MODEL", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        )
     )
     openrouter_fallback_model: str = field(
-        default_factory=lambda: _str("OPENROUTER_FALLBACK_MODEL", "openai/gpt-oss-20b:free")
+        default_factory=lambda: _model(
+            "OPENROUTER_FALLBACK_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free"
+        )
     )
     # Bulk extraction is a different job from short analysis: it needs a
-    # model that reliably emits a long JSON array. Measured on the OLX feed,
-    # nemotron-nano returned 28 rows where the reasoning models spent their
-    # whole token budget narrating and returned nothing.
+    # fast model that reliably emits structured JSON arrays.
     openrouter_extract_model: str = field(
-        default_factory=lambda: _str("OPENROUTER_EXTRACT_MODEL", "nvidia/nemotron-nano-9b-v2:free")
+        default_factory=lambda: _model(
+            "OPENROUTER_EXTRACT_MODEL", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        )
     )
     openrouter_timeout: int = field(default_factory=lambda: _int("OPENROUTER_TIMEOUT", 45))
     openrouter_extract_timeout: int = field(
@@ -165,12 +180,12 @@ class Settings:
                     "Generate one with: python -c \"import secrets; print(secrets.token_hex(32))\""
                 )
             if len(self.secret_key) < 32:
-                warnings.append("FLASK_SECRET_KEY is shorter than 32 chars — generate a longer one.")
+                warnings.append("FLASK_SECRET_KEY is shorter than 32 chars; generate a longer one.")
             if self.cors_origins == "*":
                 warnings.append("CORS_ORIGINS=* in production allows any site to call your API.")
 
         if not self.has_ai:
-            warnings.append("OPENROUTER_API_KEY not set — AI features disabled, rule-based fallbacks in use.")
+            warnings.append("OPENROUTER_API_KEY not set. AI features disabled; rule-based analysis in use.")
 
         return warnings
 

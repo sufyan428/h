@@ -235,3 +235,18 @@ class TestBackgroundRefreshPreservesMarketTotal:
         db.upsert_areas([{"area_name": "Empty Area"}])
         processing._recompute_and_store("Empty Area", "House", market_total=10)
         assert db.get_cached_score("Empty Area", "House") is None
+
+
+class TestComparePageAndModels:
+    def test_rankings_and_compare_render(self, client):
+        assert client.get("/rankings").status_code == 200
+        res = client.get("/compare")
+        assert res.status_code == 200
+        assert b"Compare Karachi areas" in res.data
+
+    def test_retired_model_names_remap_to_live_models(self, monkeypatch):
+        from config import _model
+        monkeypatch.setenv("OPENROUTER_FALLBACK_MODEL", "openai/gpt-oss-20b:free")
+        monkeypatch.setenv("OPENROUTER_EXTRACT_MODEL", "nvidia/nemotron-nano-9b-v2:free")
+        assert _model("OPENROUTER_FALLBACK_MODEL", "fallback") == "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        assert _model("OPENROUTER_EXTRACT_MODEL", "extract") == "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
