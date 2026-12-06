@@ -153,7 +153,7 @@ def create_app(config_overrides: dict | None = None) -> Flask:
     _register_security_headers(app)
 
     logger.info(
-        "App ready — storage=%s ai=%s debug=%s",
+        "App ready: storage=%s ai=%s debug=%s",
         settings.resolved_backend, settings.has_ai, settings.debug,
     )
     return app
@@ -586,19 +586,7 @@ def _register_routes(app: Flask) -> None:
 # ENTRY POINT
 # ============================================================
 
-try:
-    app = create_app()
-except Exception as _boot_exc:  # noqa: BLE001
-    logger.exception("App failed during create_app(): %s", _boot_exc)
-    app = Flask(__name__)
-
-    @app.route("/api/health")
-    def _boot_health():
-        return jsonify({
-            "status": "error",
-            "boot_error": type(_boot_exc).__name__,
-            "message": str(_boot_exc),
-        }), 500
+app = create_app()
 
 
 if __name__ == "__main__":
