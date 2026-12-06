@@ -192,7 +192,7 @@ class Settings:
 
 settings = Settings()
 
-# In debug with no key set, generate an ephemeral one rather than shipping a
-# hardcoded default that could silently reach production.
-if not settings.secret_key and settings.debug:
+# In debug or serverless environments with no key set, generate an ephemeral
+# key rather than crashing startup (this app does not store user sessions).
+if not settings.secret_key and (settings.debug or os.getenv("VERCEL")):
     object.__setattr__(settings, "secret_key", secrets.token_hex(32))

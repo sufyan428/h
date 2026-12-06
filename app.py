@@ -586,7 +586,19 @@ def _register_routes(app: Flask) -> None:
 # ENTRY POINT
 # ============================================================
 
-app = create_app()
+try:
+    app = create_app()
+except Exception as _boot_exc:  # noqa: BLE001
+    logger.exception("App failed during create_app(): %s", _boot_exc)
+    app = Flask(__name__)
+
+    @app.route("/api/health")
+    def _boot_health():
+        return jsonify({
+            "status": "error",
+            "boot_error": type(_boot_exc).__name__,
+            "message": str(_boot_exc),
+        }), 500
 
 
 if __name__ == "__main__":
