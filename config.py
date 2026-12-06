@@ -55,6 +55,14 @@ def _str(name: str, default: str = "") -> str:
     return (os.getenv(name) or default).strip()
 
 
+DEFAULT_PUBLIC_SUPABASE_URL = "https://fjxcodwybhfvejbuenly.supabase.co"
+DEFAULT_PUBLIC_SUPABASE_ANON_KEY = (
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
+    "eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqeGNvZHd5YmhmdmVqYnVlbmx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczMzk3MDUsImV4cCI6MjEwMjkxNTcwNX0."
+    "MzKpkw27xdjPagomVhnLhZCl6fib5eWGqJld4V78fPU"
+)
+
+
 RETIRED_MODEL_REPLACEMENTS = {
     "openai/gpt-oss-20b:free": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "nvidia/nemotron-nano-9b-v2:free": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -81,8 +89,18 @@ class Settings:
 
     # --- Data backend: "supabase" or "sqlite" ---
     db_backend: str = field(default_factory=lambda: _str("DB_BACKEND", "auto").lower())
-    supabase_url: str = field(default_factory=lambda: _str("SUPABASE_URL"))
-    supabase_key: str = field(default_factory=lambda: _str("SUPABASE_KEY"))
+    supabase_url: str = field(
+        default_factory=lambda: _str(
+            "SUPABASE_URL",
+            DEFAULT_PUBLIC_SUPABASE_URL if os.getenv("VERCEL") else "",
+        )
+    )
+    supabase_key: str = field(
+        default_factory=lambda: _str(
+            "SUPABASE_KEY",
+            DEFAULT_PUBLIC_SUPABASE_ANON_KEY if os.getenv("VERCEL") else "",
+        )
+    )
     # Optional. Set this after running database/lockdown_writes.sql, which
     # makes the anon key read-only. The service role bypasses RLS, so it
     # must never leave the server environment.
