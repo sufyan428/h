@@ -13,6 +13,7 @@ silently parses as zero listings. gzip/deflate are always supported.
 from __future__ import annotations
 
 import logging
+import os
 import random
 import threading
 import time
@@ -58,9 +59,10 @@ def get_session() -> requests.Session:
     if session is None:
         session = requests.Session()
         session.headers.update(DEFAULT_HEADERS)
+        is_serverless = bool(os.getenv("VERCEL"))
         retry = Retry(
-            total=2,
-            backoff_factor=1.5,
+            total=1 if is_serverless else 2,
+            backoff_factor=0.4 if is_serverless else 1.5,
             status_forcelist=(429, 500, 502, 503, 504),
             allowed_methods=frozenset(["GET"]),
             raise_on_status=False,
@@ -73,10 +75,11 @@ def get_session() -> requests.Session:
 
 
 def _throttle() -> None:
-    """Global politeness gate — spaces out requests across all threads."""
+    """Global politeness gate that spaces out requests across threads."""
     global _last_request_at
     with _throttle_lock:
-        delay = settings.scrape_delay + random.uniform(0, 0.6)
+        jitter = 0.0 if settings.scrape_delay < 0.5 else random.uniform(0, 0.6)
+        delay = settings.scrape_delay + jitter
         elapsed = time.monotonic() - _last_request_at
         if elapsed < delay:
             time.sleep(delay - elapsed)

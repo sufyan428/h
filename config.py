@@ -112,9 +112,17 @@ class Settings:
     )
 
     # --- Scraping ---
-    scrape_delay: float = field(default_factory=lambda: _float("SCRAPE_DELAY", 1.5))
-    scrape_max_pages: int = field(default_factory=lambda: _int("SCRAPE_MAX_PAGES", 3))
-    scrape_timeout: int = field(default_factory=lambda: _int("SCRAPE_TIMEOUT", 25))
+    # Serverless functions have tight execution windows, so default to 1 page
+    # per feed (~25-50 listings) with short timeouts when running on Vercel.
+    scrape_delay: float = field(
+        default_factory=lambda: _float("SCRAPE_DELAY", 0.2 if os.getenv("VERCEL") else 1.5)
+    )
+    scrape_max_pages: int = field(
+        default_factory=lambda: _int("SCRAPE_MAX_PAGES", 1 if os.getenv("VERCEL") else 3)
+    )
+    scrape_timeout: int = field(
+        default_factory=lambda: _int("SCRAPE_TIMEOUT", 7 if os.getenv("VERCEL") else 25)
+    )
     # How old cached listing data may be before a background refresh is queued.
     data_max_age_hours: int = field(default_factory=lambda: _int("DATA_MAX_AGE_HOURS", 24))
     # Block the request while scraping when we have no data at all for an area.

@@ -99,12 +99,19 @@ def analyse(area: str, property_type: str, force_refresh: bool = False) -> dict:
         needs_sync_scrape = True
 
     if needs_sync_scrape:
-        logger.info("No stored listings for %s/%s — scraping now", area, property_type)
+        logger.info("No stored listings for %s/%s: scraping now", area, property_type)
         scraped = _scrape_and_store(area, property_type)
         scrape_status = scraped["sources"]
         market_total = scraped["market_total"]
         listings = db.query_listings(area, property_type, "sale")
         rent_listings = db.query_listings(area, property_type, "rent")
+        # If the storage backend is read-only (e.g. locked-down anon key on
+        # serverless), score the freshly scraped rows directly in memory so
+        # the user still gets a full live report instead of an empty state.
+        if not listings and scraped.get("listings"):
+            listings = list(scraped["listings"])
+        if not rent_listings and scraped.get("rent_listings"):
+            rent_listings = list(scraped["rent_listings"])
     elif age_hours is not None and age_hours > settings.data_max_age_hours:
         logger.info("Data for %s/%s is %.1fh old — refreshing in background", area, property_type, age_hours)
         queue_refresh(area, property_type)

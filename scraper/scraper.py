@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import logging
 import math
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from config import settings
 from scraper.sources import generic, hamariweb, zameen
@@ -164,12 +165,23 @@ def scrape_market(
     canonical_area: str | None = None
     status: dict[str, str] = {}
 
-    for name, scrape_fn in sources:
+    def _run_source(name: str, scrape_fn):
         try:
-            result = scrape_fn(area, property_type, max_pages)
+            return name, scrape_fn(area, property_type, max_pages), None
         except Exception as exc:  # noqa: BLE001 - a broken source must not kill the run
             logger.exception("Source %s raised: %s", name, exc)
-            status[name] = f"error: {type(exc).__name__}"
+            return name, None, exc
+
+    if len(sources) > 1 and not background:
+        with ThreadPoolExecutor(max_workers=len(sources)) as pool:
+            futures = [pool.submit(_run_source, name, fn) for name, fn in sources]
+            raw_results = [f.result() for f in as_completed(futures)]
+    else:
+        raw_results = [_run_source(name, fn) for name, fn in sources]
+
+    for name, result, exc in raw_results:
+        if exc is not None or result is None:
+            status[name] = f"error: {type(exc).__name__}" if exc else "error"
             continue
 
         sale.extend(result.get("listings") or [])

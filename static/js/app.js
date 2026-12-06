@@ -280,6 +280,17 @@
         return;
       }
 
+      if (!res.ok && res.status >= 500) {
+        stopLoading();
+        renderState(
+          'warn',
+          'Live lookup timed out',
+          'Upstream property portals took too long to respond for this neighbourhood. Please try again in a moment.',
+          '<button type="button" class="btn-primary" data-retry="1">Try again</button>'
+        );
+        return;
+      }
+
       var data = await res.json();
       stopLoading();
 
@@ -293,8 +304,12 @@
     } catch (err) {
       if (err.name === 'AbortError') return;
       stopLoading();
-      renderState('warn', 'Connection problem',
-        'Could not reach the server. Check your connection and try again.');
+      renderState(
+        'warn',
+        'Could not finish lookup',
+        'The server connection was interrupted while fetching live listings. Try again or pick another area.',
+        '<button type="button" class="btn-primary" data-retry="1">Try again</button>'
+      );
     } finally {
       inFlight = null;
     }
@@ -354,6 +369,11 @@
     resultsEl.querySelectorAll('[data-refresh]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         runSearch(areaInput.value.trim(), selectedType, true);
+      });
+    });
+    resultsEl.querySelectorAll('[data-retry]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        runSearch(areaInput.value.trim(), selectedType, false);
       });
     });
   }
