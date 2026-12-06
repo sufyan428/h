@@ -61,8 +61,8 @@ def get_session() -> requests.Session:
         session.headers.update(DEFAULT_HEADERS)
         is_serverless = bool(os.getenv("VERCEL"))
         retry = Retry(
-            total=1 if is_serverless else 2,
-            backoff_factor=0.4 if is_serverless else 1.5,
+            total=0 if is_serverless else 2,
+            backoff_factor=0.3 if is_serverless else 1.5,
             status_forcelist=(429, 500, 502, 503, 504),
             allowed_methods=frozenset(["GET"]),
             raise_on_status=False,
@@ -92,11 +92,15 @@ def fetch(url: str, params: dict | None = None, timeout: int | None = None) -> s
     Never raises — scraping failures are expected and handled by callers.
     """
     _throttle()
+    effective_timeout = timeout or settings.scrape_timeout
+    if os.getenv("VERCEL") and isinstance(effective_timeout, (int, float)):
+        effective_timeout = (min(3.0, float(effective_timeout)), float(effective_timeout))
+
     try:
         response = get_session().get(
             url,
             params=params,
-            timeout=timeout or settings.scrape_timeout,
+            timeout=effective_timeout,
             allow_redirects=True,
         )
     except requests.RequestException as exc:

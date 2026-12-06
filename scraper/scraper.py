@@ -33,7 +33,8 @@ from __future__ import annotations
 
 import logging
 import math
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeout, as_completed
 
 from config import settings
 from scraper.sources import generic, hamariweb, zameen
@@ -173,9 +174,19 @@ def scrape_market(
             return name, None, exc
 
     if len(sources) > 1 and not background:
-        with ThreadPoolExecutor(max_workers=len(sources)) as pool:
-            futures = [pool.submit(_run_source, name, fn) for name, fn in sources]
-            raw_results = [f.result() for f in as_completed(futures)]
+        deadline = 9.0 if os.getenv("VERCEL") else None
+        raw_results = []
+        pool = ThreadPoolExecutor(max_workers=len(sources))
+        futures = {pool.submit(_run_source, name, fn): name for name, fn in sources}
+        try:
+            for fut in as_completed(futures, timeout=deadline):
+                raw_results.append(fut.result())
+        except FuturesTimeout:
+            for fut, name in futures.items():
+                if not fut.done():
+                    status[name] = "timeout"
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
     else:
         raw_results = [_run_source(name, fn) for name, fn in sources]
 

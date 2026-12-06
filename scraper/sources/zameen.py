@@ -27,6 +27,7 @@ assumed percentage of the sale price.
 from __future__ import annotations
 
 import logging
+from concurrent.futures import ThreadPoolExecutor
 
 from bs4 import BeautifulSoup
 
@@ -202,18 +203,28 @@ def scrape(area: str, property_type: str, max_pages: int = 3) -> dict:
 
     logger.info("Zameen: '%s' -> id=%s canonical='%s' type=%s", area, loc_id, canonical, property_type)
 
-    sale_listings, market_total = _scrape_section(
-        slug, area, canonical, loc_id, property_type, "sale", max_pages
-    )
-
     # Plots produce no rental income, so skip the rent pass entirely.
     rent_listings: list[dict] = []
     rent_total: int | None = None
-    if property_type != "Plot":
-        rent_listings, rent_total = _scrape_section(
-            RENT_SLUG, area, canonical, loc_id, property_type, "rent",
-            max(1, max_pages - 1),
+    if property_type != "Plot" and max_pages == 1:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            sale_fut = pool.submit(
+                _scrape_section, slug, area, canonical, loc_id, property_type, "sale", max_pages
+            )
+            rent_fut = pool.submit(
+                _scrape_section, RENT_SLUG, area, canonical, loc_id, property_type, "rent", 1
+            )
+            sale_listings, market_total = sale_fut.result()
+            rent_listings, rent_total = rent_fut.result()
+    else:
+        sale_listings, market_total = _scrape_section(
+            slug, area, canonical, loc_id, property_type, "sale", max_pages
         )
+        if property_type != "Plot":
+            rent_listings, rent_total = _scrape_section(
+                RENT_SLUG, area, canonical, loc_id, property_type, "rent",
+                max(1, max_pages - 1),
+            )
 
     return {
         "listings": sale_listings,

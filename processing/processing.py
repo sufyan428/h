@@ -19,6 +19,7 @@ user staring at a spinner because a portal is slow.
 from __future__ import annotations
 
 import logging
+import os
 import threading
 from datetime import date
 
@@ -188,6 +189,13 @@ def refresh_in_progress(area: str, property_type: str) -> bool:
 # INTERNALS
 # ============================================================
 
+def _can_write_db() -> bool:
+    """True when the active backend accepts writes (avoids wasted RLS failures)."""
+    if settings.resolved_backend == "supabase" and os.getenv("VERCEL"):
+        return bool(settings.supabase_service_key)
+    return True
+
+
 def _scrape_and_store(area: str, property_type: str, background: bool = False) -> dict:
     """
     Scrapes one market and writes both sale and rent listings.
@@ -200,7 +208,7 @@ def _scrape_and_store(area: str, property_type: str, background: bool = False) -
     scraped = scrape_market(area, property_type, background=background)
 
     all_rows = list(scraped["listings"]) + list(scraped["rent_listings"])
-    if all_rows:
+    if all_rows and _can_write_db():
         db.insert_listings(all_rows)
         # Retire listings that no longer appear on the portal.
         db.deactivate_stale_listings(area, property_type, older_than_hours=72)
@@ -288,7 +296,7 @@ def _score(
     monthly_rent = rents["median_rent"] if rent_is_observed else 0
 
     # Persist this month's snapshot so growth becomes measurable over time.
-    if headline_price > 0:
+    if headline_price > 0 and _can_write_db():
         db.upsert_price_history(
             area, property_type, stats["avg_price"], stats["listing_count"],
             median_price=stats["median_price"], month=date.today(),
@@ -356,6 +364,8 @@ def _score(
 
 def _persist(area: str, property_type: str, result: dict) -> None:
     """Writes the computed result into the score cache."""
+    if not _can_write_db():
+        return
     db.save_investment_score(
         {
             "area": area,
